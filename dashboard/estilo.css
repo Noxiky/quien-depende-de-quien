@@ -1,0 +1,285 @@
+/* ------------------------------------------------------------------
+   ¿Quién depende de quién? · Tablero
+   Paleta y tipografías tomadas de la presentación del proyecto
+   ------------------------------------------------------------------ */
+
+:root{
+  --bg:#FAF8F3; --card:#FFFFFF; --card2:#F3EFE6;
+  --line:#CFC8BA; --line2:#E6E0D3;
+  --txt:#14171C; --mut:#454C57; --mut2:#6B7280;
+  --nav:#1F4E79; --nav2:#143A5B; --oro:#9A6200; --oro2:#C58B0F;
+  --g1:#1565C0;  /* Exportadores de energía y minerales */
+  --g2:#2E7D32;  /* Exportadores primarios que importan energía e insumos */
+  --g3:#EF6C00;  /* Industrializados que importan materias primas */
+  --rojo:#B3261E;
+}
+
+/* ---------- base ---------- */
+body, .dashboard-page-wrapper, .section.level1{
+  background:var(--bg) !important;
+  color:var(--txt);
+  font-family:"Segoe UI", Arial, sans-serif;
+}
+body{ font-size:15px; }
+.mono, .numero{ font-family:"Cascadia Code", Consolas, monospace; }
+
+/* ---------- barra de navegación ---------- */
+.navbar, .navbar-inverse, .navbar-default{
+  background:linear-gradient(170deg, var(--nav), var(--nav2)) !important;
+  background-color:var(--nav) !important;
+  border:0 !important;
+  border-bottom:3px solid var(--oro2) !important;
+  box-shadow:0 2px 10px rgba(20,23,28,.18);
+}
+.navbar .navbar-brand, .navbar-inverse .navbar-brand{
+  color:#FFFFFF !important;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.navbar-inverse .navbar-nav > li > a,
+.navbar-default .navbar-nav > li > a,
+.navbar .navbar-nav > li > a{
+  color:#CFE0EF !important;
+  font-weight:600;
+  letter-spacing:.01em;
+}
+.navbar-inverse .navbar-nav > li > a:hover,
+.navbar .navbar-nav > li > a:hover{ color:#FFFFFF !important; background:rgba(255,255,255,.10) !important; }
+.navbar-inverse .navbar-nav > .active > a,
+.navbar-inverse .navbar-nav > .active > a:hover,
+.navbar-inverse .navbar-nav > .active > a:focus,
+.navbar .navbar-nav > .active > a{
+  color:#FFFFFF !important;
+  background:rgba(255,255,255,.16) !important;
+  box-shadow:inset 0 -3px 0 var(--oro2);
+}
+.navbar-inverse .navbar-toggle{ border-color:rgba(255,255,255,.4); }
+.navbar-inverse .navbar-toggle .icon-bar{ background-color:#fff; }
+.navbar-author, .navbar-text{ color:#AFC7DC !important; }
+
+/* ---------- tarjetas (cada caja del tablero) ---------- */
+.chart-wrapper, .nav-tabs-custom{
+  background:var(--card) !important;
+  border:2px solid var(--line) !important;
+  border-radius:12px !important;
+  box-shadow:0 1px 3px rgba(20,23,28,.05);
+  margin:9px !important;
+  overflow:hidden;
+}
+.chart-wrapper .chart-title{
+  background:transparent;
+  border-bottom:2px solid var(--line2) !important;
+  color:var(--nav) !important;
+  font-size:17px;
+  font-weight:700;
+  letter-spacing:-.005em;
+  padding:11px 16px 9px !important;
+  line-height:1.3;
+}
+.chart-wrapper .chart-stage{ padding:12px 14px 14px !important; }
+.chart-wrapper .chart-notes{
+  background:var(--card2);
+  border-top:1px solid var(--line2);
+  color:var(--mut);
+  font-size:14px;
+}
+
+/* texto dentro de las tarjetas */
+.chart-stage p, .chart-stage li{ color:var(--mut); font-size:15px; line-height:1.5; }
+.chart-stage b, .chart-stage strong{ color:var(--txt); }
+.chart-stage h4{ color:var(--nav); font-size:17px; margin:14px 0 6px; font-weight:700; }
+.chart-stage a{ color:var(--nav); }
+
+/* ---------- cajas de valor ---------- */
+.value-box{
+  border-radius:12px;
+  border:2px solid rgba(255,255,255,.22);
+  box-shadow:0 1px 3px rgba(20,23,28,.08);
+}
+.value-box .value{
+  font-family:"Cascadia Code", Consolas, monospace;
+  font-weight:800;
+  letter-spacing:-.02em;
+}
+.value-box .caption{ font-size:15px; font-weight:600; opacity:.95; }
+.value-box .icon{ opacity:.30; }
+
+/* ---------- kicker y bloques de lectura ---------- */
+.kicker{
+  font-family:"Cascadia Code", Consolas, monospace;
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--oro);
+  display:block;
+  margin:0 0 6px;
+}
+.nota{
+  background:var(--card2);
+  border:1px solid var(--line2);
+  border-left:4px solid var(--oro2);
+  border-radius:9px;
+  padding:11px 14px;
+  color:var(--mut);
+  font-size:14.5px;
+  line-height:1.5;
+  margin:10px 0 0;
+}
+.etiquetas{ display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 12px; }
+.etiqueta{
+  font-family:"Cascadia Code", Consolas, monospace;
+  font-size:13px;
+  font-weight:700;
+  padding:4px 11px;
+  border-radius:16px;
+  border:2px solid var(--line);
+  background:#fff;
+  color:var(--mut);
+  white-space:nowrap;
+}
+.etiqueta i{ width:11px; height:11px; border-radius:3px; display:inline-block; margin-right:6px; vertical-align:-1px; }
+.eti-g1{ border-color:var(--g1); color:var(--g1); }
+.eti-g2{ border-color:var(--g2); color:var(--g2); }
+.eti-g3{ border-color:var(--g3); color:var(--g3); }
+
+/* ---------- tablas de knitr::kable ---------- */
+.chart-stage table.table, .chart-stage table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0;
+  font-size:14.5px;
+}
+.chart-stage table th{
+  background:var(--card2);
+  color:var(--nav);
+  font-weight:700;
+  border-bottom:2px solid var(--line) !important;
+  border-top:0 !important;
+  padding:8px 10px !important;
+  text-align:left;
+}
+.chart-stage table td{
+  border-top:1px solid var(--line2) !important;
+  padding:7px 10px !important;
+  color:var(--mut);
+}
+.chart-stage table tbody tr:hover td{ background:#F7F4EC; }
+.chart-stage table:not(.dataTable) td:nth-child(n+2){ font-family:"Cascadia Code", Consolas, monospace; }
+
+/* ---------- DataTables ---------- */
+.dataTables_wrapper{ font-size:14px; color:var(--mut); }
+table.dataTable{ border-collapse:separate !important; }
+table.dataTable thead th{
+  background:var(--card2);
+  color:var(--nav) !important;
+  font-weight:700;
+  border-bottom:2px solid var(--line) !important;
+  font-size:13.5px;
+}
+table.dataTable tbody td{
+  border-top:1px solid var(--line2);
+  color:var(--mut);
+  font-size:13.5px;
+  padding:6px 9px !important;
+}
+table.dataTable tbody tr:hover td{ background:#F7F4EC !important; }
+table.dataTable.stripe tbody tr.odd td, table.dataTable tbody tr.odd{ background:#FCFBF7; }
+.dataTables_wrapper .dataTables_filter input,
+.dataTables_wrapper input[type="search"],
+.dataTables_wrapper input[type="text"],
+.dataTables_wrapper select{
+  border:2px solid var(--line) !important;
+  border-radius:8px !important;
+  padding:5px 9px !important;
+  outline:none;
+  background:#fff;
+  color:var(--txt);
+  box-shadow:none !important;
+}
+.dataTables_wrapper .dataTables_filter input:focus{ border-color:var(--nav) !important; }
+.dataTables_wrapper .dataTables_filter{ color:var(--mut); font-weight:600; }
+.dataTables_wrapper .dataTables_info{ color:var(--mut2); font-size:13px; }
+.dataTables_scrollBody{ border-bottom:1px solid var(--line2); }
+.dataTables_scrollBody::-webkit-scrollbar{ width:10px; height:10px; }
+.dataTables_scrollBody::-webkit-scrollbar-thumb{ background:var(--line); border-radius:6px; }
+.dataTables_scrollBody::-webkit-scrollbar-track{ background:var(--card2); }
+
+/* ---------- ARREGLO DEL CURSOR SOBRE LOS GRAFICOS ----------
+   plotly pone cursor:crosshair / ew-resize / move sobre las capas de
+   arrastre y en algunos equipos el puntero se vuelve invisible.
+   Primero lo que si debe verse como clicable...                       */
+.js-plotly-plot .plotly .legend .traces,
+.js-plotly-plot .plotly .legend .groups,
+.js-plotly-plot .plotly .updatemenu-item-rect,
+.js-plotly-plot .plotly .slider-grip-rect,
+.js-plotly-plot .plotly .slider-rail-touch-rect{
+  cursor:pointer !important;
+}
+/* ...y despues, siempre flecha normal sobre el area del grafico. */
+.js-plotly-plot, .js-plotly-plot .plot-container, .js-plotly-plot .svg-container,
+.js-plotly-plot .plotly .nsewdrag,
+.js-plotly-plot .plotly .drag,
+.js-plotly-plot .plotly .draglayer,
+.js-plotly-plot .plotly .draglayer *,
+.js-plotly-plot .plotly .geolayer,
+.js-plotly-plot .plotly .geolayer *,
+.js-plotly-plot .plotly [class*="cursor-crosshair"],
+.js-plotly-plot .plotly [class*="cursor-move"],
+.js-plotly-plot .plotly [class*="-resize"],
+.js-plotly-plot .plotly [class*="cursor-grab"],
+.js-plotly-plot .plotly [class*="cursor-all-scroll"],
+.js-plotly-plot .plotly .nsewdrag[class*="cursor-"]{
+  cursor:default !important;
+}
+.js-plotly-plot .plotly .modebar{ display:none !important; }
+
+/* ---------- selector de país (página Casos) ---------- */
+.panel-pais{ display:flex; flex-direction:column; gap:12px; height:100%; }
+.panel-pais label{
+  font-family:"Cascadia Code", Consolas, monospace;
+  font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  color:var(--oro); margin:0 0 4px; display:block;
+}
+select#selPais{
+  width:100%;
+  font:600 16px "Segoe UI", Arial, sans-serif;
+  color:var(--txt);
+  background:#fff;
+  border:2px solid var(--line);
+  border-radius:9px;
+  padding:8px 10px;
+  outline:none;
+  cursor:pointer;
+}
+select#selPais:focus{ border-color:var(--nav); }
+.kv{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.kv > div{
+  border:2px solid var(--line);
+  border-radius:10px;
+  padding:8px 11px;
+  font-size:13.5px;
+  color:var(--mut);
+  background:#fff;
+  line-height:1.3;
+}
+.kv > div b{
+  display:block;
+  font:800 24px "Cascadia Code", Consolas, monospace;
+  color:var(--nav);
+  line-height:1.15;
+}
+.kv > div.oro b{ color:var(--oro); }
+#grupoPais{
+  font-family:"Cascadia Code", Consolas, monospace;
+  font-size:13px; font-weight:700;
+  padding:5px 11px; border-radius:16px; border:2px solid var(--line);
+  background:#fff; display:inline-block; line-height:1.35;
+}
+.grafico{ width:100%; min-height:360px; }
+
+/* ---------- varios ---------- */
+.storyboard-nav .sbframelist ul li{ border-radius:8px; }
+hr{ border-top:1px solid var(--line2); }
+code{ background:var(--card2); color:var(--oro); border-radius:5px; }
+::selection{ background:#DCE8F3; }

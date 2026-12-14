@@ -1,0 +1,28 @@
+variable,grupo,pct,n,etiqueta,p
+cad_crudo,Exportadores primarios que importan energía e insumos,56.8181818181818,50,Crudo (saldo),1.34121427340061e-11
+cad_crudo,Exportadores de energía y minerales,0,0,Crudo (saldo),1.34121427340061e-11
+cad_crudo,Industrializados que importan materias primas,11.3207547169811,6,Crudo (saldo),1.34121427340061e-11
+cad_refinado,Exportadores primarios que importan energía e insumos,0,0,Refinados (saldo),9.38847557251223e-07
+cad_refinado,Exportadores de energía y minerales,0,0,Refinados (saldo),9.38847557251223e-07
+cad_refinado,Industrializados que importan materias primas,0,0,Refinados (saldo),9.38847557251223e-07
+ener_carbon,Exportadores primarios que importan energía e insumos,50,44,Carbón,1.19729815110999e-07
+ener_carbon,Exportadores de energía y minerales,71.875,23,Carbón,1.19729815110999e-07
+ener_carbon,Industrializados que importan materias primas,13.2075471698113,7,Carbón,1.19729815110999e-07
+ener_gas,Exportadores primarios que importan energía e insumos,67.0454545454546,59,Gas natural,1.36642766020271e-16
+ener_gas,Exportadores de energía y minerales,0,0,Gas natural,1.36642766020271e-16
+ener_gas,Industrializados que importan materias primas,7.54716981132076,4,Gas natural,1.36642766020271e-16
+ener_petroleo,Exportadores primarios que importan energía e insumos,0,0,Petróleo,9.38847557251223e-07
+ener_petroleo,Exportadores de energía y minerales,0,0,Petróleo,9.38847557251223e-07
+ener_petroleo,Industrializados que importan materias primas,0,0,Petróleo,9.38847557251223e-07
+ins_fertilizantes,Exportadores primarios que importan energía e insumos,13.6363636363636,12,Fertilizantes (saldo),0.065826563962804
+ins_fertilizantes,Exportadores de energía y minerales,9.375,3,Fertilizantes (saldo),0.065826563962804
+ins_fertilizantes,Industrializados que importan materias primas,1.88679245283019,1,Fertilizantes (saldo),0.065826563962804
+min_elaborado,Exportadores primarios que importan energía e insumos,0,0,Metal elaborado (saldo),9.38847557251223e-07
+min_elaborado,Exportadores de energía y minerales,0,0,Metal elaborado (saldo),9.38847557251223e-07
+min_elaborado,Industrializados que importan materias primas,0,0,Metal elaborado (saldo),9.38847557251223e-07
+min_metal,Exportadores primarios que importan energía e insumos,1.13636363636364,1,Metales (saldo),0.615227955367367
+min_metal,Exportadores de energía y minerales,0,0,Metales (saldo),0.615227955367367
+min_metal,Industrializados que importan materias primas,0,0,Metales (saldo),0.615227955367367
+min_mineral,Exportadores primarios que importan energía e insumos,51.1363636363636,45,Minerales (saldo),0.000108142384315601
+min_mineral,Exportadores de energía y minerales,18.75,6,Minerales (saldo),0.000108142384315601
+min_mineral,Industrializados que importan materias primas,20.7547169811321,11,Minerales (saldo),0.000108142384315601

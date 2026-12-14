@@ -1,0 +1,174 @@
+num,iso3,pais,grupo,rol,grupo_corto
+1,AFG,Afganistán,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+2,ALB,Albania,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+3,DEU,Alemania,Industrializados que importan materias primas,genérico,Industrializados
+4,AGO,Angola,Exportadores de energía y minerales,genérico,Energía y minerales
+5,ATG,Antigua y Barbuda,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+6,SAU,Arabia Saudí,Exportadores de energía y minerales,genérico,Energía y minerales
+7,DZA,Argelia,Exportadores de energía y minerales,genérico,Energía y minerales
+8,ARG,Argentina,Exportadores de energía y minerales,genérico,Energía y minerales
+9,ARM,Armenia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+10,AUS,Australia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+11,AUT,Austria,Industrializados que importan materias primas,genérico,Industrializados
+12,AZE,Azerbaiyán,Exportadores de energía y minerales,genérico,Energía y minerales
+13,BHS,Bahamas,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+14,BGD,Bangladés,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+15,BRB,Barbados,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+16,BHR,Baréin,Exportadores de energía y minerales,genérico,Energía y minerales
+17,BLZ,Belice,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+18,BLR,Bielorrusia,Industrializados que importan materias primas,genérico,Industrializados
+19,BOL,Bolivia,Exportadores de energía y minerales,especial,Energía y minerales
+20,BIH,Bosnia y Herzegovina,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+21,BWA,Botsuana,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+22,BRA,Brasil,Exportadores de energía y minerales,genérico,Energía y minerales
+23,BGR,Bulgaria,Industrializados que importan materias primas,genérico,Industrializados
+24,BFA,Burkina Faso,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+25,BTN,Bután,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+26,BEL,Bélgica,Industrializados que importan materias primas,genérico,Industrializados
+27,CPV,Cabo Verde,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+28,KHM,Camboya,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+29,CMR,Camerún,Exportadores de energía y minerales,genérico,Energía y minerales
+30,CAN,Canadá,Exportadores de energía y minerales,genérico,Energía y minerales
+31,QAT,Catar,Exportadores de energía y minerales,genérico,Energía y minerales
+32,CZE,Chequia,Industrializados que importan materias primas,genérico,Industrializados
+33,CHL,Chile,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+34,CHN,China,Industrializados que importan materias primas,genérico,Industrializados
+35,CYP,Chipre,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+36,COL,Colombia,Exportadores de energía y minerales,genérico,Energía y minerales
+37,COM,Comoras,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+38,COG,Congo,Exportadores de energía y minerales,genérico,Energía y minerales
+39,KOR,Corea del Sur,Industrializados que importan materias primas,genérico,Industrializados
+40,CRI,Costa Rica,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+41,HRV,Croacia,Industrializados que importan materias primas,típico,Industrializados
+42,CIV,Côte d’Ivoire,Exportadores de energía y minerales,genérico,Energía y minerales
+43,DNK,Dinamarca,Industrializados que importan materias primas,genérico,Industrializados
+44,USA,EE. UU.,Industrializados que importan materias primas,genérico,Industrializados
+45,ECU,Ecuador,Exportadores de energía y minerales,genérico,Energía y minerales
+46,EGY,Egipto,Industrializados que importan materias primas,genérico,Industrializados
+47,SLV,El Salvador,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+48,ARE,Emiratos Árabes Unidos,Exportadores de energía y minerales,genérico,Energía y minerales
+49,SVK,Eslovaquia,Industrializados que importan materias primas,genérico,Industrializados
+50,SVN,Eslovenia,Industrializados que importan materias primas,genérico,Industrializados
+51,ESP,España,Industrializados que importan materias primas,genérico,Industrializados
+52,EST,Estonia,Industrializados que importan materias primas,genérico,Industrializados
+53,SWZ,Esuatini,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+54,ETH,Etiopía,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+55,PHL,Filipinas,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+56,FIN,Finlandia,Industrializados que importan materias primas,genérico,Industrializados
+57,FJI,Fiyi,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+58,FRA,Francia,Industrializados que importan materias primas,genérico,Industrializados
+59,GAB,Gabón,Exportadores de energía y minerales,genérico,Energía y minerales
+60,GMB,Gambia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+61,GEO,Georgia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+62,GHA,Ghana,Exportadores de energía y minerales,genérico,Energía y minerales
+63,GRD,Granada,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+64,GRC,Grecia,Industrializados que importan materias primas,genérico,Industrializados
+65,GTM,Guatemala,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+66,GIN,Guinea,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+67,GNB,Guinea-Bisáu,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+68,GUY,Guyana,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+69,HTI,Haití,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+70,HND,Honduras,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+71,HKG,Hong Kong,Industrializados que importan materias primas,genérico,Industrializados
+72,HUN,Hungría,Industrializados que importan materias primas,genérico,Industrializados
+73,IND,India,Industrializados que importan materias primas,genérico,Industrializados
+74,IDN,Indonesia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+75,IRQ,Irak,Exportadores de energía y minerales,genérico,Energía y minerales
+76,IRL,Irlanda,Industrializados que importan materias primas,genérico,Industrializados
+77,IRN,Irán,Exportadores de energía y minerales,genérico,Energía y minerales
+78,ISL,Islandia,Industrializados que importan materias primas,genérico,Industrializados
+79,SLB,Islas Salomón,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+80,ISR,Israel,Industrializados que importan materias primas,genérico,Industrializados
+81,ITA,Italia,Industrializados que importan materias primas,genérico,Industrializados
+82,JAM,Jamaica,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+83,JOR,Jordania,Industrializados que importan materias primas,genérico,Industrializados
+84,KAZ,Kazajistán,Exportadores de energía y minerales,genérico,Energía y minerales
+85,KEN,Kenia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+86,KGZ,Kirguistán,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+87,KIR,Kiribati,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+88,KWT,Kuwait,Exportadores de energía y minerales,genérico,Energía y minerales
+89,LAO,Laos,Exportadores primarios que importan energía e insumos,típico,Primarios que importan energía
+90,LSO,Lesoto,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+91,LVA,Letonia,Industrializados que importan materias primas,genérico,Industrializados
+92,LBR,Liberia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+93,LBY,Libia,Exportadores de energía y minerales,genérico,Energía y minerales
+94,LTU,Lituania,Industrializados que importan materias primas,genérico,Industrializados
+95,LUX,Luxemburgo,Industrializados que importan materias primas,genérico,Industrializados
+96,LBN,Líbano,Industrializados que importan materias primas,genérico,Industrializados
+97,MAC,Macao,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+98,MKD,Macedonia del Norte,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+99,MDG,Madagascar,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+100,MYS,Malasia,Industrializados que importan materias primas,genérico,Industrializados
+101,MWI,Malaui,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+102,MDV,Maldivas,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+103,MLT,Malta,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+104,MAR,Marruecos,Industrializados que importan materias primas,genérico,Industrializados
+105,MUS,Mauricio,Industrializados que importan materias primas,genérico,Industrializados
+106,MRT,Mauritania,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+107,FSM,Micronesia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+108,MDA,Moldavia,Industrializados que importan materias primas,genérico,Industrializados
+109,MNG,Mongolia,Exportadores primarios que importan energía e insumos,especial,Primarios que importan energía
+110,MNE,Montenegro,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+111,MOZ,Mozambique,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+112,MMR,Myanmar (Birmania),Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+113,MEX,México,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+114,NAM,Namibia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+115,NPL,Nepal,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+116,NIC,Nicaragua,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+117,NGA,Nigeria,Exportadores de energía y minerales,genérico,Energía y minerales
+118,NOR,Noruega,Exportadores de energía y minerales,genérico,Energía y minerales
+119,NCL,Nueva Caledonia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+120,NZL,Nueva Zelanda,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+121,NER,Níger,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+122,OMN,Omán,Exportadores de energía y minerales,genérico,Energía y minerales
+123,PAK,Pakistán,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+124,PAN,Panamá,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+125,PNG,Papúa Nueva Guinea,Exportadores de energía y minerales,genérico,Energía y minerales
+126,PRY,Paraguay,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+127,NLD,Países Bajos,Industrializados que importan materias primas,genérico,Industrializados
+128,PER,Perú,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+129,PYF,Polinesia Francesa,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+130,POL,Polonia,Industrializados que importan materias primas,genérico,Industrializados
+131,PRT,Portugal,Industrializados que importan materias primas,genérico,Industrializados
+132,GBR,RU,Industrializados que importan materias primas,genérico,Industrializados
+133,COD,República Democrática del Congo,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+134,DOM,República Dominicana,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+135,RWA,Ruanda,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+136,ROU,Rumanía,Industrializados que importan materias primas,genérico,Industrializados
+137,RUS,Rusia,Exportadores de energía y minerales,especial,Energía y minerales
+138,WSM,Samoa,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+139,KNA,San Cristóbal y Nieves,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+140,VCT,San Vicente y las Granadinas,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+141,LCA,Santa Lucía,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+142,STP,Santo Tomé y Príncipe,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+143,SEN,Senegal,Industrializados que importan materias primas,genérico,Industrializados
+144,SRB,Serbia,Industrializados que importan materias primas,genérico,Industrializados
+145,SYC,Seychelles,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+146,SLE,Sierra Leona,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+147,SYR,Siria,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+148,LKA,Sri Lanka,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+149,ZAF,Sudáfrica,Industrializados que importan materias primas,genérico,Industrializados
+150,SWE,Suecia,Industrializados que importan materias primas,genérico,Industrializados
+151,CHE,Suiza,Industrializados que importan materias primas,genérico,Industrializados
+152,SUR,Surinam,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+153,THA,Tailandia,Industrializados que importan materias primas,genérico,Industrializados
+154,TWN,Taiwán,Industrializados que importan materias primas,genérico,Industrializados
+155,TZA,Tanzania,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+156,TJK,Tayikistán,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+157,TLS,Timor-Leste,Exportadores de energía y minerales,genérico,Energía y minerales
+158,TON,Tonga,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+159,TTO,Trinidad y Tobago,Exportadores de energía y minerales,genérico,Energía y minerales
+160,TKM,Turkmenistán,Exportadores de energía y minerales,genérico,Energía y minerales
+161,TUR,Turquía,Industrializados que importan materias primas,genérico,Industrializados
+162,TUN,Túnez,Industrializados que importan materias primas,genérico,Industrializados
+163,UKR,Ucrania,Industrializados que importan materias primas,genérico,Industrializados
+164,UGA,Uganda,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+165,URY,Uruguay,Industrializados que importan materias primas,genérico,Industrializados
+166,UZB,Uzbekistán,Industrializados que importan materias primas,genérico,Industrializados
+167,VUT,Vanuatu,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+168,VEN,Venezuela,Exportadores de energía y minerales,típico,Energía y minerales
+169,VNM,Vietnam,Industrializados que importan materias primas,genérico,Industrializados
+170,YEM,Yemen,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+171,DJI,Yibuti,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+172,ZMB,Zambia,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía
+173,ZWE,Zimbabue,Exportadores primarios que importan energía e insumos,genérico,Primarios que importan energía

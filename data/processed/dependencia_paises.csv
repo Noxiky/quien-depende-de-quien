@@ -1,0 +1,174 @@
+num,iso3,pais,grupo,proveedor,w_prov,hhi_imp,comprador,w_comp,hhi_exp,ntb_prov,dependen_de_el
+1,AFG,Afganistán,Primarios que importan energía,Irán,0.255,0.153,Pakistán,0.432,0.297,-0.96,0
+2,ALB,Albania,Primarios que importan energía,Turquía,0.155,0.066,Italia,0.218,0.103,-0.69,0
+3,DEU,Alemania,Industrializados,Noruega,0.144,0.06,Países Bajos,0.107,0.055,-0.97,7
+4,AGO,Angola,Energía y minerales,Corea del Sur,0.117,0.059,China,0.515,0.284,-0.89,1
+5,ATG,Antigua y Barbuda,Primarios que importan energía,EE. UU.,0.784,0.623,Barbados,0.3,0.147,-0.99,0
+6,SAU,Arabia Saudí,Energía y minerales,Emiratos Árabes Unidos,0.143,0.056,China,0.206,0.094,-0.31,5
+7,DZA,Argelia,Energía y minerales,Brasil,0.159,0.06,Italia,0.273,0.12,-0.14,1
+8,ARG,Argentina,Energía y minerales,Brasil,0.198,0.097,China,0.134,0.054,0.02,3
+9,ARM,Armenia,Primarios que importan energía,Rusia,0.679,0.476,Emiratos Árabes Unidos,0.236,0.112,-0.73,0
+10,AUS,Australia,Primarios que importan energía,Corea del Sur,0.145,0.076,China,0.378,0.194,0.57,11
+11,AUT,Austria,Industrializados,Alemania,0.333,0.134,Alemania,0.324,0.142,-0.2,1
+12,AZE,Azerbaiyán,Energía y minerales,Rusia,0.363,0.164,Italia,0.463,0.238,-0.33,1
+13,BHS,Bahamas,Primarios que importan energía,EE. UU.,0.686,0.481,EE. UU.,0.607,0.393,-0.56,0
+14,BGD,Bangladés,Primarios que importan energía,China,0.145,0.075,India,0.26,0.103,-0.95,0
+15,BRB,Barbados,Primarios que importan energía,Trinidad y Tobago,0.327,0.191,Jamaica,0.365,0.189,-0.93,0
+16,BHR,Baréin,Energía y minerales,Brasil,0.271,0.148,Arabia Saudí,0.147,0.058,-0.71,0
+17,BLZ,Belice,Primarios que importan energía,EE. UU.,0.498,0.298,RU,0.237,0.124,-0.6,0
+18,BLR,Bielorrusia,Industrializados,Rusia,0.693,0.486,China,0.197,0.113,-0.44,0
+19,BOL,Bolivia,Energía y minerales,Chile,0.219,0.114,India,0.181,0.092,-0.8,0
+20,BIH,Bosnia y Herzegovina,Primarios que importan energía,Italia,0.187,0.088,Serbia,0.271,0.116,-0.75,0
+21,BWA,Botsuana,Primarios que importan energía,Sudáfrica,0.788,0.636,China,0.464,0.29,-0.83,0
+22,BRA,Brasil,Energía y minerales,EE. UU.,0.219,0.078,China,0.396,0.169,-0.09,14
+23,BGR,Bulgaria,Industrializados,Rusia,0.243,0.091,Rumanía,0.114,0.055,-1,0
+24,BFA,Burkina Faso,Primarios que importan energía,Côte d’Ivoire,0.162,0.071,Suiza,0.783,0.62,-0.66,0
+25,BTN,Bután,Primarios que importan energía,India,0.922,0.853,India,0.881,0.779,-0.3,0
+26,BEL,Bélgica,Industrializados,Países Bajos,0.341,0.151,Alemania,0.244,0.149,-0.34,4
+27,CPV,Cabo Verde,Primarios que importan energía,Portugal,0.191,0.093,España,0.219,0.113,-0.94,0
+28,KHM,Camboya,Primarios que importan energía,Singapur,0.46,0.282,Vietnam,0.512,0.313,-0.91,0
+29,CMR,Camerún,Energía y minerales,India,0.145,0.045,Países Bajos,0.165,0.095,0.12,0
+30,CAN,Canadá,Energía y minerales,EE. UU.,0.546,0.306,EE. UU.,0.661,0.449,0.54,1
+31,QAT,Catar,Energía y minerales,Emiratos Árabes Unidos,0.159,0.061,China,0.164,0.081,0.28,2
+32,CZE,Chequia,Industrializados,Alemania,0.185,0.091,Alemania,0.335,0.162,-0.11,1
+33,CHL,Chile,Primarios que importan energía,EE. UU.,0.352,0.175,China,0.438,0.227,0.09,1
+34,CHN,China,Industrializados,Australia,0.125,0.048,Hong Kong,0.101,0.038,-0.92,20
+35,CYP,Chipre,Primarios que importan energía,Grecia,0.273,0.126,Líbano,0.21,0.095,-0.71,0
+36,COL,Colombia,Energía y minerales,EE. UU.,0.443,0.214,EE. UU.,0.246,0.094,0.13,1
+37,COM,Comoras,Primarios que importan energía,Emiratos Árabes Unidos,0.303,0.143,India,0.822,0.679,-1,0
+38,COG,Congo,Energía y minerales,EE. UU.,0.085,0.04,China,0.393,0.204,0.25,0
+39,KOR,Corea del Sur,Industrializados,Australia,0.124,0.063,China,0.133,0.063,-0.57,5
+40,CRI,Costa Rica,Primarios que importan energía,EE. UU.,0.542,0.306,EE. UU.,0.333,0.132,-0.26,0
+41,HRV,Croacia,Industrializados,Italia,0.178,0.081,Italia,0.203,0.103,-0.36,2
+42,CIV,Côte d’Ivoire,Energía y minerales,Nigeria,0.251,0.087,Suiza,0.274,0.115,-0.96,3
+43,DNK,Dinamarca,Industrializados,Alemania,0.184,0.084,Suecia,0.143,0.066,-0.13,0
+44,USA,EE. UU.,Industrializados,Canadá,0.349,0.142,México,0.137,0.055,-0.54,43
+45,ECU,Ecuador,Energía y minerales,EE. UU.,0.433,0.215,EE. UU.,0.246,0.133,0.32,1
+46,EGY,Egipto,Industrializados,Arabia Saudí,0.111,0.05,Arabia Saudí,0.124,0.044,-0.1,1
+47,SLV,El Salvador,Primarios que importan energía,EE. UU.,0.514,0.286,Guatemala,0.21,0.11,-0.89,0
+48,ARE,Emiratos Árabes Unidos,Energía y minerales,India,0.095,0.029,Japón,0.144,0.067,0.44,27
+49,SVK,Eslovaquia,Industrializados,Rusia,0.302,0.134,Chequia,0.229,0.127,-0.99,0
+50,SVN,Eslovenia,Industrializados,Italia,0.175,0.065,Italia,0.273,0.141,0,1
+51,ESP,España,Industrializados,EE. UU.,0.096,0.034,Francia,0.163,0.07,-0.53,3
+52,EST,Estonia,Industrializados,Rusia,0.212,0.091,Finlandia,0.141,0.053,-0.54,0
+53,SWZ,Esuatini,Primarios que importan energía,Sudáfrica,0.685,0.478,Sudáfrica,0.416,0.221,-0.11,0
+54,ETH,Etiopía,Primarios que importan energía,India,0.164,0.08,Emiratos Árabes Unidos,0.358,0.172,-0.87,0
+55,PHL,Filipinas,Primarios que importan energía,China,0.158,0.074,China,0.221,0.102,-0.3,0
+56,FIN,Finlandia,Industrializados,Noruega,0.191,0.088,Suecia,0.161,0.079,-0.9,0
+57,FJI,Fiyi,Primarios que importan energía,Singapur,0.524,0.318,Australia,0.207,0.085,-0.99,1
+58,FRA,Francia,Industrializados,Bélgica,0.157,0.06,Italia,0.14,0.073,-0.41,4
+59,GAB,Gabón,Energía y minerales,Francia,0.127,0.044,China,0.3,0.118,0.21,0
+60,GMB,Gambia,Primarios que importan energía,Côte d’Ivoire,0.174,0.077,Uganda,0.231,0.126,-0.97,0
+61,GEO,Georgia,Primarios que importan energía,Rusia,0.232,0.097,China,0.185,0.09,-0.62,0
+62,GHA,Ghana,Energía y minerales,Países Bajos,0.134,0.055,Suiza,0.271,0.14,-0.8,0
+63,GRD,Granada,Primarios que importan energía,Islas Caimán,0.327,0.199,EE. UU.,0.809,0.657,-1,0
+64,GRC,Grecia,Industrializados,Irak,0.16,0.071,Italia,0.117,0.04,-0.97,5
+65,GTM,Guatemala,Primarios que importan energía,EE. UU.,0.561,0.329,EE. UU.,0.382,0.169,-0.42,1
+66,GIN,Guinea,Primarios que importan energía,India,0.179,0.09,Emiratos Árabes Unidos,0.366,0.298,0.78,0
+67,GNB,Guinea-Bisáu,Primarios que importan energía,Portugal,0.336,0.225,India,0.781,0.616,-1,0
+68,GUY,Guyana,Primarios que importan energía,Trinidad y Tobago,0.381,0.219,EE. UU.,0.214,0.111,-0.89,1
+69,HTI,Haití,Primarios que importan energía,EE. UU.,0.543,0.315,Tailandia,0.24,0.157,-0.97,0
+70,HND,Honduras,Primarios que importan energía,EE. UU.,0.677,0.47,EE. UU.,0.364,0.161,-0.55,0
+71,HKG,Hong Kong,Industrializados,China,0.263,0.101,China,0.317,0.136,-0.47,1
+72,HUN,Hungría,Industrializados,Rusia,0.239,0.102,Alemania,0.222,0.094,-0.97,0
+73,IND,India,Industrializados,Rusia,0.102,0.051,EE. UU.,0.09,0.033,-0.96,23
+74,IDN,Indonesia,Primarios que importan energía,Singapur,0.124,0.061,China,0.313,0.13,-0.21,2
+75,IRQ,Irak,Energía y minerales,Emiratos Árabes Unidos,0.311,0.17,China,0.306,0.192,-0.28,2
+76,IRL,Irlanda,Industrializados,RU,0.426,0.201,RU,0.283,0.113,-0.38,0
+77,IRN,Irán,Energía y minerales,Emiratos Árabes Unidos,0.235,0.106,Taiwán,0.286,0.164,-0.61,4
+78,ISL,Islandia,Industrializados,Noruega,0.24,0.093,Países Bajos,0.297,0.124,-0.66,0
+79,SLB,Islas Salomón,Primarios que importan energía,Singapur,0.333,0.178,Australia,0.228,0.131,-1,0
+80,ISR,Israel,Industrializados,Turquía,0.111,0.046,Egipto,0.132,0.066,-0.13,1
+81,ITA,Italia,Industrializados,Rusia,0.085,0.038,Alemania,0.141,0.051,-0.97,8
+82,JAM,Jamaica,Primarios que importan energía,EE. UU.,0.466,0.241,EE. UU.,0.432,0.206,-0.48,1
+83,JOR,Jordania,Industrializados,Arabia Saudí,0.241,0.097,EE. UU.,0.19,0.075,-0.72,0
+84,KAZ,Kazajistán,Energía y minerales,Rusia,0.614,0.387,China,0.159,0.066,-0.11,6
+85,KEN,Kenia,Primarios que importan energía,Emiratos Árabes Unidos,0.249,0.094,Emiratos Árabes Unidos,0.164,0.079,-0.74,0
+86,KGZ,Kirguistán,Primarios que importan energía,Rusia,0.558,0.347,Suiza,0.351,0.173,-0.69,0
+87,KIR,Kiribati,Primarios que importan energía,Singapur,0.159,0.101,Tailandia,0.692,0.499,-1,0
+88,KWT,Kuwait,Energía y minerales,Emiratos Árabes Unidos,0.235,0.091,China,0.25,0.12,-0.01,2
+89,LAO,Laos,Primarios que importan energía,Tailandia,0.679,0.487,China,0.38,0.223,-0.38,0
+90,LSO,Lesoto,Primarios que importan energía,Sudáfrica,0.96,0.921,Sudáfrica,0.603,0.417,-0.95,0
+91,LVA,Letonia,Industrializados,Lituania,0.383,0.19,Lituania,0.141,0.067,-0.56,0
+92,LBR,Liberia,Primarios que importan energía,Brasil,0.245,0.152,Suiza,0.396,0.193,-1,0
+93,LBY,Libia,Energía y minerales,Grecia,0.206,0.099,Italia,0.24,0.106,0.12,0
+94,LTU,Lituania,Industrializados,Rusia,0.147,0.076,Letonia,0.188,0.069,-0.89,2
+95,LUX,Luxemburgo,Industrializados,Bélgica,0.354,0.207,Alemania,0.264,0.113,-0.69,0
+96,LBN,Líbano,Industrializados,Grecia,0.18,0.084,Emiratos Árabes Unidos,0.182,0.088,-0.89,0
+97,MAC,Macao,Primarios que importan energía,Hong Kong,0.339,0.204,Hong Kong,0.831,0.696,-0.44,0
+98,MKD,Macedonia del Norte,Primarios que importan energía,RU,0.32,0.166,Bulgaria,0.188,0.096,-0.98,0
+99,MDG,Madagascar,Primarios que importan energía,Omán,0.31,0.135,Francia,0.284,0.14,-1,0
+100,MYS,Malasia,Industrializados,Singapur,0.131,0.064,China,0.245,0.096,0.16,8
+101,MWI,Malaui,Primarios que importan energía,Emiratos Árabes Unidos,0.275,0.114,Emiratos Árabes Unidos,0.284,0.139,-0.35,0
+102,MDV,Maldivas,Primarios que importan energía,Omán,0.391,0.198,Tailandia,0.346,0.171,-0.97,0
+103,MLT,Malta,Primarios que importan energía,Italia,0.211,0.088,Nigeria,0.349,0.152,-0.84,0
+104,MAR,Marruecos,Industrializados,España,0.16,0.065,España,0.145,0.056,-0.21,1
+105,MUS,Mauricio,Industrializados,Emiratos Árabes Unidos,0.21,0.099,Zimbabue,0.22,0.089,-0.98,0
+106,MRT,Mauritania,Primarios que importan energía,Emiratos Árabes Unidos,0.265,0.106,China,0.28,0.117,-0.34,0
+107,FSM,Micronesia,Primarios que importan energía,Corea del Sur,0.415,0.303,Tailandia,0.757,0.589,-0.95,0
+108,MDA,Moldavia,Industrializados,Rumanía,0.32,0.167,Rumanía,0.275,0.125,-0.24,0
+109,MNG,Mongolia,Primarios que importan energía,Rusia,0.728,0.554,China,0.813,0.683,-0.97,0
+110,MNE,Montenegro,Primarios que importan energía,Grecia,0.223,0.099,Corea del Sur,0.281,0.116,-0.89,0
+111,MOZ,Mozambique,Primarios que importan energía,Sudáfrica,0.256,0.111,India,0.228,0.087,-0.54,0
+112,MMR,Myanmar (Birmania),Primarios que importan energía,Singapur,0.348,0.187,China,0.379,0.254,-0.98,0
+113,MEX,México,Primarios que importan energía,EE. UU.,0.708,0.507,EE. UU.,0.603,0.379,-0.14,1
+114,NAM,Namibia,Primarios que importan energía,Sudáfrica,0.211,0.091,Sudáfrica,0.384,0.176,0.38,1
+115,NPL,Nepal,Primarios que importan energía,India,0.712,0.514,India,0.962,0.926,-0.79,0
+116,NIC,Nicaragua,Primarios que importan energía,EE. UU.,0.505,0.274,EE. UU.,0.44,0.221,0.01,0
+117,NGA,Nigeria,Energía y minerales,Bélgica,0.176,0.077,España,0.12,0.056,-0.81,3
+118,NOR,Noruega,Energía y minerales,Suecia,0.195,0.074,Alemania,0.261,0.138,0.59,7
+119,NCL,Nueva Caledonia,Primarios que importan energía,Singapur,0.376,0.252,China,0.618,0.399,-1,0
+120,NZL,Nueva Zelanda,Primarios que importan energía,Corea del Sur,0.208,0.111,China,0.3,0.115,-0.37,4
+121,NER,Níger,Primarios que importan energía,India,0.31,0.138,Emiratos Árabes Unidos,0.737,0.563,-0.62,0
+122,OMN,Omán,Energía y minerales,Emiratos Árabes Unidos,0.219,0.102,China,0.461,0.231,-0.32,3
+123,PAK,Pakistán,Primarios que importan energía,Emiratos Árabes Unidos,0.164,0.079,China,0.241,0.113,-0.5,2
+124,PAN,Panamá,Primarios que importan energía,Ecuador,0.261,0.184,China,0.283,0.117,-0.98,0
+125,PNG,Papúa Nueva Guinea,Energía y minerales,Singapur,0.304,0.162,Japón,0.228,0.128,-0.23,0
+126,PRY,Paraguay,Primarios que importan energía,EE. UU.,0.187,0.1,Argentina,0.334,0.177,-0.71,1
+127,NLD,Países Bajos,Industrializados,Bélgica,0.106,0.049,Bélgica,0.258,0.125,0.34,8
+128,PER,Perú,Primarios que importan energía,EE. UU.,0.439,0.221,China,0.361,0.159,-0.15,0
+129,PYF,Polinesia Francesa,Primarios que importan energía,Corea del Sur,0.225,0.118,EE. UU.,0.63,0.465,-1,0
+130,POL,Polonia,Industrializados,Alemania,0.15,0.056,Alemania,0.274,0.098,0.15,1
+131,PRT,Portugal,Industrializados,España,0.313,0.123,España,0.354,0.152,-0.35,3
+132,GBR,RU,Industrializados,Noruega,0.182,0.067,China,0.132,0.068,-0.96,3
+133,COD,República Democrática del Congo,Primarios que importan energía,Emiratos Árabes Unidos,0.179,0.061,China,0.449,0.221,0.09,2
+134,DOM,República Dominicana,Primarios que importan energía,EE. UU.,0.548,0.313,EE. UU.,0.29,0.156,-0.64,0
+135,RWA,Ruanda,Primarios que importan energía,Tanzania,0.182,0.077,Emiratos Árabes Unidos,0.719,0.534,-0.99,0
+136,ROU,Rumanía,Industrializados,Rusia,0.127,0.056,Bulgaria,0.083,0.039,-0.98,1
+137,RUS,Rusia,Energía y minerales,Kazajistán,0.153,0.058,China,0.233,0.078,0.11,30
+138,WSM,Samoa,Primarios que importan energía,Singapur,0.395,0.209,EE. UU.,0.276,0.149,-0.99,0
+139,KNA,San Cristóbal y Nieves,Primarios que importan energía,EE. UU.,0.5,0.282,EE. UU.,0.395,0.241,-0.98,0
+140,VCT,San Vicente y las Granadinas,Primarios que importan energía,EE. UU.,0.465,0.237,Malasia,0.46,0.275,-0.85,0
+141,LCA,Santa Lucía,Primarios que importan energía,EE. UU.,0.604,0.396,EE. UU.,0.322,0.154,-0.99,0
+142,STP,Santo Tomé y Príncipe,Primarios que importan energía,Angola,0.253,0.147,Pakistán,0.594,0.4,-0.98,0
+143,SEN,Senegal,Industrializados,Rusia,0.143,0.063,Mali,0.276,0.129,-1,1
+144,SRB,Serbia,Industrializados,Rusia,0.188,0.068,China,0.15,0.055,-0.75,2
+145,SYC,Seychelles,Primarios que importan energía,Emiratos Árabes Unidos,0.507,0.281,Mauricio,0.181,0.102,-0.97,0
+146,SLE,Sierra Leona,Primarios que importan energía,China,0.215,0.117,China,0.812,0.665,0.73,0
+147,SYR,Siria,Primarios que importan energía,Turquía,0.555,0.333,Turquía,0.333,0.191,-0.59,0
+148,LKA,Sri Lanka,Primarios que importan energía,India,0.24,0.116,India,0.158,0.053,-0.79,0
+149,ZAF,Sudáfrica,Industrializados,Arabia Saudí,0.091,0.044,China,0.192,0.076,-0.73,8
+150,SWE,Suecia,Industrializados,Noruega,0.288,0.12,Alemania,0.127,0.058,-0.59,2
+151,CHE,Suiza,Industrializados,EE. UU.,0.118,0.046,China,0.223,0.102,-0.54,1
+152,SUR,Surinam,Primarios que importan energía,EE. UU.,0.39,0.194,Suiza,0.521,0.359,-0.38,0
+153,THA,Tailandia,Industrializados,Emiratos Árabes Unidos,0.139,0.055,China,0.22,0.079,-0.94,4
+154,TWN,Taiwán,Industrializados,Australia,0.153,0.063,China,0.154,0.066,-0.73,2
+155,TZA,Tanzania,Primarios que importan energía,Emiratos Árabes Unidos,0.2,0.106,India,0.247,0.116,-0.06,2
+156,TJK,Tayikistán,Primarios que importan energía,Kazajistán,0.387,0.262,Suiza,0.331,0.209,-0.32,0
+157,TLS,Timor-Leste,Energía y minerales,Taiwán,0.19,0.114,China,0.365,0.224,-0.99,0
+158,TON,Tonga,Primarios que importan energía,Singapur,0.452,0.259,Australia,0.268,0.128,-1,0
+159,TTO,Trinidad y Tobago,Energía y minerales,EE. UU.,0.434,0.209,EE. UU.,0.351,0.144,0.46,4
+160,TKM,Turkmenistán,Energía y minerales,Kazajistán,0.216,0.124,China,0.728,0.54,-0.29,1
+161,TUR,Turquía,Industrializados,Rusia,0.199,0.064,Emiratos Árabes Unidos,0.115,0.035,-0.84,8
+162,TUN,Túnez,Industrializados,Argelia,0.137,0.066,Italia,0.172,0.062,-0.9,0
+163,UKR,Ucrania,Industrializados,Rusia,0.097,0.044,China,0.1,0.042,-0.48,1
+164,UGA,Uganda,Primarios que importan energía,Emiratos Árabes Unidos,0.232,0.103,Emiratos Árabes Unidos,0.459,0.259,0.22,0
+165,URY,Uruguay,Industrializados,EE. UU.,0.217,0.111,China,0.337,0.143,-0.27,0
+166,UZB,Uzbekistán,Industrializados,Rusia,0.327,0.218,Suiza,0.422,0.222,-0.58,1
+167,VUT,Vanuatu,Primarios que importan energía,Malasia,0.243,0.148,Tailandia,0.436,0.27,-0.97,0
+168,VEN,Venezuela,Energía y minerales,Brasil,0.306,0.179,EE. UU.,0.29,0.133,-0.5,0
+169,VNM,Vietnam,Industrializados,China,0.193,0.077,China,0.162,0.06,-0.4,1
+170,YEM,Yemen,Primarios que importan energía,Turquía,0.149,0.085,China,0.253,0.132,-1,0
+171,DJI,Yibuti,Primarios que importan energía,Emiratos Árabes Unidos,0.208,0.119,Etiopía,0.803,0.658,-0.99,0
+172,ZMB,Zambia,Primarios que importan energía,Sudáfrica,0.214,0.109,Suiza,0.355,0.192,-0.45,0
+173,ZWE,Zimbabue,Primarios que importan energía,Sudáfrica,0.285,0.172,Emiratos Árabes Unidos,0.781,0.615,-0.71,0

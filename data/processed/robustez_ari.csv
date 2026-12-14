@@ -1,0 +1,7 @@
+comparacion,ARI
+PAM vs Ward,0.508411923744327
+PAM vs k-means,0.751403932678705
+AFM vs Gower con pesos por bloque (21 variables originales),0.640008982332421
+Con todos los países vs sin países de menos de 1 millón,0.84904661688666
+AFM (bloques con igual peso) vs PCA simple,0.346408449588434
+Panel país-año vs un punto por país (2021-23),0.865244006822925

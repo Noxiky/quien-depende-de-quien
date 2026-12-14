@@ -1,0 +1,7 @@
+.Rproj.user/
+.Rhistory
+.RData
+*_files/
+.quarto/
+data/interim/
+data/raw/baci/

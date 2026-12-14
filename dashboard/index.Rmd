@@ -1,0 +1,537 @@
+---
+title: "¿Quién depende de quién? · Alimentos, energía y minería, 2012-2023"
+output:
+  flexdashboard::flex_dashboard:
+    orientation: rows
+    vertical_layout: scroll
+    theme: cosmo
+    self_contained: true
+    css: estilo.css
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+library(flexdashboard)
+library(data.table)
+library(plotly)
+library(DT)
+library(htmltools)
+
+pd <- "../data/processed"
+C <- readRDS(file.path(pd, "clusters.rds")); panel <- C$panel; pal <- C$pal
+A <- readRDS(file.path(pd, "afm.rds")); coords <- A$coords
+E <- readRDS(file.path(pd, "extensiones.rds"))
+casos <- readRDS(file.path(pd, "casos.rds"))
+dicc <- fread(file.path(pd, "diccionario_paises.csv"))
+calidad <- fread(file.path(pd, "calidad_agrupamiento.csv"))
+reg <- fread(file.path(pd, "registro_etl.csv"))
+
+## ---------- sin siglas: "RU" se escribe completo ----------
+sg <- function(x) { if (is.factor(x)) { levels(x)[levels(x) == "RU"] <- "Reino Unido"; x }
+                    else { x <- as.character(x); x[x == "RU"] <- "Reino Unido"; x } }
+dicc[, pais := sg(pais)]
+coords[, nombre := sg(nombre)]
+casos$autosuf_indep[, nombre := sg(nombre)]
+casos$vecinos[, nombre := sg(nombre)]
+casos$socios[, socio := sg(socio)]
+casos$rusia[, destino := sg(destino)]
+C$mov[, nombre := sg(nombre)]
+
+coords[, grupo := panel$grupo]
+tri <- coords[trienio != "intermedio", .(D1 = mean(D1), D2 = mean(D2), D3 = mean(D3),
+                                         grupo = names(which.max(table(grupo)))), by = .(iso3, nombre, trienio)]
+tri[, grupo := factor(grupo, levels = C$niveles)]
+tri <- merge(tri, dicc[, .(iso3, num, rol)], by = "iso3", all.x = TRUE)
+ult <- tri[trienio == "2021-23"]
+pal_v <- unname(pal[C$niveles])
+niveles <- C$niveles
+
+## ---------- estilo común de los gráficos ----------
+## dragmode = FALSE y la barra de herramientas oculta evitan el cursor de
+## cruz invisible que aparecía al pasar el mouse por encima de los gráficos.
+tipo <- list(family = '"Segoe UI", Arial, sans-serif', size = 13, color = "#454C57")
+estilo <- function(p, m = list(l = 64, r = 26, t = 14, b = 54)) {
+  p |>
+    layout(font = tipo,
+           paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
+           dragmode = FALSE, hovermode = "closest", margin = m,
+           hoverlabel = list(font = list(family = '"Segoe UI", Arial, sans-serif', size = 13),
+                             bordercolor = "#CFC8BA"),
+           legend = list(bgcolor = "rgba(0,0,0,0)", font = list(size = 12.5)),
+           xaxis = list(gridcolor = "#E6E0D3", zerolinecolor = "#CFC8BA", fixedrange = TRUE,
+                        linecolor = "#CFC8BA"),
+           yaxis = list(gridcolor = "#E6E0D3", zerolinecolor = "#CFC8BA", fixedrange = TRUE,
+                        linecolor = "#CFC8BA")) |>
+    config(displayModeBar = FALSE, displaylogo = FALSE, scrollZoom = FALSE,
+           doubleClick = FALSE, showTips = FALSE)
+}
+
+## ---------- estilo común de las tablas ----------
+idioma <- list(
+  search = "Buscar:", searchPlaceholder = "escriba para filtrar",
+  info = "_TOTAL_ filas en total", infoEmpty = "Sin filas",
+  infoFiltered = "(filtradas de _MAX_)", zeroRecords = "Ninguna fila coincide con la búsqueda",
+  emptyTable = "Sin datos", loadingRecords = "Cargando...",
+  paginate = list(first = "Primero", last = "Último", `next` = "Siguiente", previous = "Anterior")
+)
+tabla <- function(d, alto = "58vh", filtro = "top", dom = "ft") {
+  datatable(d, rownames = FALSE, filter = filtro, class = "stripe hover compact",
+            options = list(paging = FALSE, scrollY = alto, scrollX = TRUE, scrollCollapse = TRUE,
+                           dom = dom, language = idioma, autoWidth = FALSE,
+                           columnDefs = list(list(className = "dt-left", targets = "_all"))))
+}
+coma <- function(dt, cols, dig = 3) formatRound(dt, cols, digits = dig, dec.mark = ",", mark = "")
+porc <- function(dt, cols, dig = 1) formatPercentage(dt, cols, digits = dig, dec.mark = ",")
+
+etiquetas_grupos <- HTML(paste0(
+  '<div class="etiquetas">',
+  paste0('<span class="etiqueta" style="border-color:', pal[niveles], ';color:', pal[niveles], '">',
+         '<i style="background:', pal[niveles], '"></i>', niveles, '</span>', collapse = ""),
+  '</div>'))
+```
+
+Resumen {data-icon="fa-chart-pie"}
+=====================================
+
+Row
+-----------------------------------------------------------------------
+
+### Flujos comerciales leídos (BACI, 2012-2023)
+
+```{r}
+valueBox("131 millones", icon = "fa-database", color = "#1F4E79")
+```
+
+### Observaciones país-año
+
+```{r}
+valueBox(format(nrow(panel), big.mark = ""), icon = "fa-table", color = "#1F4E79")
+```
+
+### Países en el panel (`r nrow(dicc)` con datos completos para 2021-2023)
+
+```{r}
+valueBox(uniqueN(panel$iso3), icon = "fa-globe", color = "#1F4E79")
+```
+
+### Grupos y silueta promedio
+
+```{r}
+valueBox(sprintf("%d grupos · silueta %s", C$k_final, sub("\\.", ",", calidad[1]$valor)),
+         icon = "fa-object-group", color = "#9A6200")
+```
+
+Row {data-height=580}
+-----------------------------------------------------------------------
+
+### Tipos de países, promedio 2021-2023 (pasá el cursor sobre un país)
+
+```{r}
+plot_geo(ult) |>
+  add_trace(type = "choropleth", locations = ~iso3, z = ~as.numeric(grupo),
+            text = ~paste0("<b>", nombre, "</b> · país n.º ", num, "<br>", grupo),
+            hoverinfo = "text",
+            colorscale = lapply(seq_along(pal_v), function(i) list((i - 1) / max(1, length(pal_v) - 1), pal_v[i])),
+            showscale = FALSE, marker = list(line = list(color = "white", width = 0.3))) |>
+  layout(geo = list(showframe = FALSE, showcoastlines = FALSE, bgcolor = "rgba(0,0,0,0)",
+                    landcolor = "#E8E3D8", showland = TRUE,
+                    projection = list(type = "natural earth"))) |>
+  estilo(m = list(l = 0, r = 0, t = 0, b = 0))
+```
+
+### Cómo leer este tablero
+
+<span class="kicker">Pregunta</span>
+
+¿Qué perfiles de autosuficiencia y de dependencia comercial tienen los países en alimentos, energía y minería, y dónde queda Bolivia?
+
+<span class="kicker">Datos</span>
+
+BACI (comercio bilateral, 131 millones de flujos entre 2012 y 2023), FAOSTAT (balances alimentarios), EIA (producción y consumo de energía) y CEPII. La unidad de análisis es el país-año.
+
+<span class="kicker">Método</span>
+
+Análisis factorial múltiple (componentes principales con igual peso por bloque temático) y agrupamiento por medoides, con el número de grupos elegido por silueta y estabilidad bootstrap, contrastado con Ward, k-medias, enlaces jerárquicos y distancia de Gower.
+
+<span class="kicker">Los tres grupos</span>
+
+```{r}
+etiquetas_grupos
+```
+
+```{r}
+knitr::kable(ult[, .N, by = grupo][order(-N)], col.names = c("Grupo", "Países"))
+```
+
+<div class="nota">El mapa, los cuadrantes, el Pareto de proveedores y las tablas de socios usan el <b>promedio de 2021 a 2023</b>. La animación del plano avanza <b>trienio por trienio</b> y las trayectorias de los casos, <b>año por año</b>.</div>
+
+Plano y trayectorias {data-icon="fa-project-diagram"}
+=====================================
+
+Row {data-height=720}
+-----------------------------------------------------------------------
+
+### Países en el plano del análisis factorial, trienio por trienio (botón ▶ para animar)
+
+```{r}
+plot_ly(tri, x = ~D1, y = ~D2, color = ~grupo, colors = pal_v, frame = ~trienio, ids = ~iso3,
+        text = ~paste0("<b>", nombre, "</b> · país n.º ", num, "<br>", grupo), hoverinfo = "text",
+        type = "scatter", mode = "markers",
+        marker = list(size = 11, line = list(color = "white", width = 0.6))) |>
+  layout(xaxis = list(title = "Dimensión 1: exportador primario y concentrado (+) ↔ industrial con valor agregado (−)",
+                      zeroline = TRUE),
+         yaxis = list(title = "Dimensión 2: potencia petrolera (+)", zeroline = TRUE),
+         legend = list(orientation = "h", x = 0, y = 1.10)) |>
+  animation_opts(frame = 1200, transition = 800, redraw = FALSE) |>
+  animation_slider(currentvalue = list(prefix = "Trienio: ",
+                                       font = list(family = '"Cascadia Code", Consolas, monospace',
+                                                   size = 14, color = "#9A6200"))) |>
+  animation_button(label = "▶ Animar") |>
+  estilo(m = list(l = 64, r = 26, t = 46, b = 86))
+```
+
+Row {data-height=620}
+-----------------------------------------------------------------------
+
+### Trayectorias de los casos especiales, año por año (2012-2023)
+
+```{r}
+tr <- coords[iso3 %in% c("BOL", "MNG", "RUS", dicc[rol == "típico"]$iso3)][order(iso3, anio)]
+plot_ly(tr, x = ~D1, y = ~D2, color = ~nombre, type = "scatter", mode = "lines+markers",
+        text = ~paste0("<b>", nombre, "</b><br>año ", anio), hoverinfo = "text",
+        marker = list(size = 7), line = list(width = 2)) |>
+  layout(xaxis = list(title = "Dimensión 1"), yaxis = list(title = "Dimensión 2"),
+         legend = list(orientation = "h", y = -0.18)) |>
+  estilo(m = list(l = 60, r = 26, t = 10, b = 80))
+```
+
+### Países que cambian de grupo entre trienios
+
+```{r}
+mv <- C$mov[(cambia)]
+mv <- mv[, setdiff(names(mv), c("cambia", "iso3")), with = FALSE]
+setnames(mv, "nombre", "País")
+tabla(mv, alto = "44vh", filtro = "none", dom = "ft")
+```
+
+Autosuficiencia e independencia {data-icon="fa-seedling"}
+=====================================
+
+Row {data-height=640}
+-----------------------------------------------------------------------
+
+### Alimentos: producto frente a insumo (fertilizantes), promedio 2021-2023
+
+```{r}
+ai <- casos$autosuf_indep
+plot_ly(ai, x = ~alim, y = ~fert, color = ~grupo, colors = pal_v, type = "scatter", mode = "markers",
+        text = ~paste0("<b>", nombre, "</b> · país n.º ", num, "<br>", grupo,
+                       "<br>autosuficiencia alimentaria: ", sub("\\.", ",", sprintf("%.2f", alim)),
+                       "<br>saldo de fertilizantes: ", sub("\\.", ",", sprintf("%.2f", fert))),
+        hoverinfo = "text",
+        marker = list(size = 10, symbol = ~ifelse(bajo_fert, "circle-open", "circle"))) |>
+  layout(xaxis = list(title = "Autosuficiencia alimentaria (balance en kilocalorías)"),
+         yaxis = list(title = "Saldo de fertilizantes"),
+         shapes = list(list(type = "rect", x0 = 0, x1 = 1, y0 = -1, y1 = 0,
+                            fillcolor = "#FFF3C4", opacity = 0.45, line = list(width = 0))),
+         legend = list(orientation = "h", y = -0.26)) |>
+  estilo(m = list(l = 64, r = 26, t = 10, b = 96))
+```
+
+### Energía: fuente primaria frente a combustibles refinados, promedio 2021-2023
+
+```{r}
+plot_ly(ai, x = ~ener, y = ~refi, color = ~grupo, colors = pal_v, type = "scatter", mode = "markers",
+        text = ~paste0("<b>", nombre, "</b> · país n.º ", num, "<br>", grupo,
+                       "<br>autosuficiencia energética: ", sub("\\.", ",", sprintf("%.2f", ener)),
+                       "<br>saldo de refinados: ", sub("\\.", ",", sprintf("%.2f", refi))),
+        hoverinfo = "text",
+        marker = list(size = 10, symbol = ~ifelse(bajo_refi, "circle-open", "circle"))) |>
+  layout(xaxis = list(title = "Autosuficiencia energética (producción menos consumo)"),
+         yaxis = list(title = "Saldo de combustibles refinados"),
+         shapes = list(list(type = "rect", x0 = 0, x1 = 1, y0 = -1, y1 = 0,
+                            fillcolor = "#FFF3C4", opacity = 0.45, line = list(width = 0))),
+         legend = list(orientation = "h", y = -0.26)) |>
+  estilo(m = list(l = 64, r = 26, t = 10, b = 96))
+```
+
+Row
+-----------------------------------------------------------------------
+
+### Lectura de los dos cuadrantes
+
+<span class="kicker">Zona amarilla</span>
+
+El país **produce lo que consume** (es autosuficiente) pero **importa el insumo** —los fertilizantes— o el **producto procesado** —el diésel y la gasolina—. Ahí está Bolivia: produce su energía y exporta gas, pero compra afuera casi todo su diésel.
+
+Los círculos vacíos son países con flujo pequeño en el eje vertical (menos del 0,1 % de su comercio): su saldo se fijó en cero para no leer ruido como dependencia.
+
+Casos {data-icon="fa-flag"}
+=====================================
+
+```{r datos_paises, include=FALSE}
+## Socios comerciales de cada país: promedio 2021-2023, los cuatro sectores,
+## sin comercio consigo mismo. Alimenta el selector de país.
+B <- readRDS(file.path(pd, "baci_sectores_bilateral_iso.rds")); setDT(B)
+eqv <- fread(file.path(pd, "paises_equivalencias.csv"))
+nomb <- setNames(sg(eqv$nombre), eqv$iso3)
+flu <- B[t >= 2021 & t <= 2023 & exp != imp, .(v = sum(v) / 3), by = .(exp, imp)]
+rm(B); invisible(gc())
+
+imp_d <- flu[, .(pais = imp, socio = exp, v)][, w := v / sum(v), by = pais]
+exp_d <- flu[, .(pais = exp, socio = imp, v)][, w := v / sum(v), by = pais]
+hhi_i <- imp_d[, .(hhi = sum(w^2)), by = pais]
+hhi_e <- exp_d[, .(hhi = sum(w^2)), by = pais]
+setkey(imp_d, pais); setkey(exp_d, pais)
+
+top_socios <- function(d, k) {
+  x <- d[.(k)][order(-w)]
+  if (!nrow(x)) return(NULL)
+  n <- min(10L, nrow(x))
+  y <- x[1:n, .(n = fifelse(is.na(nomb[socio]), socio, nomb[socio]), w = w)]
+  resto <- 1 - sum(y$w)
+  if (resto > 0.004) y <- rbind(y, data.table(n = "Resto del mundo", w = resto))
+  y
+}
+
+isos <- sort(unique(dicc$iso3))
+isos <- isos[isos %in% imp_d$pais & isos %in% exp_d$pais]
+info <- setNames(lapply(isos, function(k) {
+  g <- dicc[iso3 == k]$grupo[1]
+  list(nombre = dicc[iso3 == k]$pais[1], grupo = g, color = unname(pal[g]),
+       hhi_imp = round(hhi_i[pais == k]$hhi, 4), hhi_exp = round(hhi_e[pais == k]$hhi, 4),
+       imp = top_socios(imp_d, k), exp = top_socios(exp_d, k))
+}), isos)
+orden <- isos[order(sapply(info, `[[`, "nombre"))]
+info <- info[orden]
+json_paises <- jsonlite::toJSON(info, auto_unbox = TRUE, dataframe = "rows", digits = 6)
+```
+
+Row {data-height=480}
+-----------------------------------------------------------------------
+
+### Elegí cualquiera de los `r length(orden)` países {data-width=260}
+
+```{r}
+tagList(
+  div(class = "panel-pais",
+      div(tags$label("País"),
+          tags$select(id = "selPais",
+                      lapply(orden, function(k)
+                        tags$option(value = k, selected = if (k == "BOL") NA else NULL,
+                                    info[[k]]$nombre)))),
+      div(span(id = "grupoPais", "")),
+      div(class = "kv",
+          div(id = "provPrin", tags$b("—"), "proveedor principal"),
+          div(id = "compPrin", class = "oro", tags$b("—"), "comprador principal"),
+          div(id = "hhiImp", tags$b("—"), "concentración de proveedores"),
+          div(id = "hhiExp", class = "oro", tags$b("—"), "concentración de compradores")),
+      div(class = "nota", "Promedio 2021-2023 de los cuatro sectores: alimentos, energía, minería e insumos. El índice de concentración va de 0 (muchos socios parejos) a 1 (un solo socio).")),
+  tags$script(HTML(paste0("window.DATOS_PAISES = ", json_paises, ";"))),
+  includeScript("paises.js")
+)
+```
+
+### Importa desde: sus principales proveedores {data-width=370}
+
+```{r}
+div(id = "g_importa", class = "grafico", style = "height:384px;width:100%;")
+```
+
+### Exporta a: sus principales compradores {data-width=370}
+
+```{r}
+div(id = "g_exporta", class = "grafico", style = "height:384px;width:100%;")
+```
+
+Row {data-height=520}
+-----------------------------------------------------------------------
+
+### Los 12 países más parecidos a Bolivia, promedio 2021-2023
+
+```{r}
+v <- casos$vecinos[order(distancia)]
+plot_ly(v, x = ~distancia, y = ~reorder(nombre, -distancia), color = ~grupo, colors = pal_v,
+        type = "bar", orientation = "h",
+        text = ~sub("\\.", ",", sprintf("%.2f", distancia)), textposition = "outside",
+        textfont = list(family = '"Cascadia Code", Consolas, monospace', size = 12),
+        hovertext = ~paste0("<b>", nombre, "</b><br>", grupo, "<br>distancia: ",
+                            sub("\\.", ",", sprintf("%.2f", distancia))),
+        hoverinfo = "text", cliponaxis = FALSE,
+        marker = list(line = list(color = "white", width = 0.8))) |>
+  layout(xaxis = list(title = "Distancia a Bolivia en el plano del análisis factorial"),
+         yaxis = list(title = ""), legend = list(orientation = "h", y = -0.20),
+         bargap = 0.28) |>
+  estilo(m = list(l = 118, r = 44, t = 10, b = 80))
+```
+
+### Rusia: a dónde van sus exportaciones, año por año (2012-2023)
+
+```{r}
+ru <- casos$rusia
+plot_ly(ru, x = ~t, y = ~w, color = ~destino, type = "scatter", mode = "lines+markers",
+        marker = list(size = 7), line = list(width = 2),
+        hovertext = ~paste0("<b>", destino, "</b><br>año ", t, "<br>",
+                            sub("\\.", ",", sprintf("%.1f", 100 * w)), " % de sus exportaciones"),
+        hoverinfo = "text") |>
+  layout(yaxis = list(title = "Participación", tickformat = ".0%"),
+         xaxis = list(title = "", dtick = 2),
+         shapes = list(list(type = "line", x0 = 2014, x1 = 2014, y0 = 0, y1 = 1, yref = "paper",
+                            line = list(dash = "dash", color = "#B3261E", width = 1.4)),
+                       list(type = "line", x0 = 2022, x1 = 2022, y0 = 0, y1 = 1, yref = "paper",
+                            line = list(dash = "dash", color = "#B3261E", width = 1.4))),
+         annotations = list(
+           list(x = 2014, y = 1.05, yref = "paper", text = "2014", showarrow = FALSE,
+                font = list(size = 11.5, color = "#B3261E", family = '"Cascadia Code", Consolas, monospace')),
+           list(x = 2022, y = 1.05, yref = "paper", text = "2022", showarrow = FALSE,
+                font = list(size = 11.5, color = "#B3261E", family = '"Cascadia Code", Consolas, monospace'))),
+         legend = list(orientation = "h", y = -0.20)) |>
+  estilo(m = list(l = 58, r = 26, t = 26, b = 70))
+```
+
+Row {data-height=430}
+-----------------------------------------------------------------------
+
+### Mongolia y Bolivia: concentración de socios, promedio 2021-2023
+
+```{r}
+sm <- casos$socios
+plot_ly(sm, x = ~w, y = ~paste(pais, "·", flujo), color = ~socio, type = "bar", orientation = "h",
+        text = ~paste0(socio, " ", sub("\\.", ",", sprintf("%.0f", 100 * w)), " %"),
+        textposition = "inside", insidetextfont = list(size = 11.5, color = "white"),
+        hovertext = ~paste0("<b>", socio, "</b><br>", pais, " · ", tolower(flujo), "<br>",
+                            sub("\\.", ",", sprintf("%.1f", 100 * w)), " %"),
+        hoverinfo = "text") |>
+  layout(barmode = "stack", xaxis = list(title = "Participación", tickformat = ".0%"),
+         yaxis = list(title = ""), showlegend = FALSE) |>
+  estilo(m = list(l = 160, r = 26, t = 10, b = 56))
+```
+
+### Lectura de los casos
+
+<span class="kicker">Mongolia</span>
+
+Vende el 81 % de lo que exporta a **China** y compra el 73 % de lo que importa a **Rusia**: un país atrapado entre dos vecinos, con la concentración de socios más alta de la muestra.
+
+<span class="kicker">Bolivia</span>
+
+Reparte más: su proveedor principal es **Chile** (22 %) y su comprador principal es **India** (18 %). La dependencia boliviana no es de un socio, es de un producto: el gas que se agota y el diésel que se compra.
+
+<span class="kicker">Rusia</span>
+
+Después de 2014, y sobre todo de 2022, reorienta sus exportaciones de Europa hacia Asia. Es el ejemplo de que la dependencia se puede reconfigurar, pero no desaparecer.
+
+Dependencia {data-icon="fa-sitemap"}
+=====================================
+
+Row {data-height=580}
+-----------------------------------------------------------------------
+
+### ¿De quién depende el mundo? Los 30 mayores proveedores, promedio 2021-2023
+
+```{r}
+pp <- fread(file.path(pd, "proveedores_pareto.csv"))[1:30]
+pp[, pais := factor(sg(pais), levels = sg(pais))]
+plot_ly(pp, x = ~pais, y = ~participacion, type = "bar", name = "Participación en lo importado",
+        textposition = "none",
+        hovertext = ~paste0("<b>", pais, "</b><br>", sub("\\.", ",", sprintf("%.1f", 100 * participacion)),
+                            " % de todo lo que el mundo importa<br>", dependen_10,
+                            " países le compran 10 % o más<br>es el proveedor principal de ",
+                            principal_de, " países"),
+        hoverinfo = "text", marker = list(color = "#1F4E79", line = list(color = "white", width = 0.6))) |>
+  add_trace(y = ~acumulado, type = "scatter", mode = "lines+markers", yaxis = "y2",
+            name = "Acumulado", marker = list(color = "#9A6200", size = 6),
+            line = list(color = "#9A6200", width = 2),
+            hovertext = ~paste0("Acumulado hasta ", pais, ": ",
+                                sub("\\.", ",", sprintf("%.1f", 100 * acumulado)), " %"),
+            hoverinfo = "text") |>
+  layout(yaxis = list(title = "Participación", tickformat = ".0%"),
+         yaxis2 = list(overlaying = "y", side = "right", tickformat = ".0%", range = c(0, 1),
+                       title = "Acumulado", gridcolor = "rgba(0,0,0,0)", fixedrange = TRUE),
+         xaxis = list(title = "", tickangle = -50, gridcolor = "rgba(0,0,0,0)"),
+         legend = list(orientation = "h", y = 1.12), bargap = 0.3) |>
+  estilo(m = list(l = 60, r = 74, t = 36, b = 112))
+```
+
+Row {data-height=740}
+-----------------------------------------------------------------------
+
+### Proveedor y comprador principal de cada país, promedio 2021-2023 (las `r nrow(dicc)` filas, sin paginar)
+
+```{r}
+dp <- fread(file.path(pd, "dependencia_paises.csv"))
+dp <- merge(dp[, !"grupo"], dicc[, .(iso3, grupo)], by = "iso3", all.x = TRUE)[order(num)]
+dp[, c("pais", "proveedor", "comprador") := .(sg(pais), sg(proveedor), sg(comprador))]
+dpt <- dp[, .(`N.º` = num, País = pais, Grupo = grupo,
+              `Proveedor principal` = proveedor, `Parte que le compra` = w_prov,
+              `Concentración de proveedores` = hhi_imp,
+              `Comprador principal` = comprador, `Parte que le vende` = w_comp,
+              `Concentración de compradores` = hhi_exp,
+              `Saldo con su proveedor` = ntb_prov, `Países que dependen de él` = dependen_de_el)]
+tabla(dpt, alto = "56vh") |>
+  porc(c("Parte que le compra", "Parte que le vende"), 1) |>
+  coma(c("Concentración de proveedores", "Concentración de compradores"), 3) |>
+  coma("Saldo con su proveedor", 2)
+```
+
+Validación {data-icon="fa-check-double"}
+=====================================
+
+Row
+-----------------------------------------------------------------------
+
+### Calidad del agrupamiento
+
+```{r}
+knitr::kable(calidad[, .(indicador, valor = gsub("\\.", ",", valor))],
+             col.names = c("Indicador", "Valor"))
+```
+
+<div class="nota">Una silueta de 0,37 con tres grupos es moderada y esperable en datos económicos: los países no caen en islas separadas, forman un continuo. Lo que sostiene la partición es la estabilidad: el índice de Jaccard bootstrap promedio llega a 0,95.</div>
+
+### Comparación de métodos (tres grupos)
+
+```{r}
+te <- E$tabla_enlaces[, .(Método = metodo, Silueta = round(silueta, 3),
+                          `% de siluetas negativas` = round(100 * negativos, 1),
+                          `Grupo más chico` = grupo_min, Cofenética = round(cofenetica, 3),
+                          `Coeficiente aglomerativo` = round(coef_aglomerativo, 3))]
+knitr::kable(te[order(-Silueta)], format.args = list(decimal.mark = ","))
+```
+
+Row {data-height=540}
+-----------------------------------------------------------------------
+
+### Silueta promedio por método y número de grupos
+
+```{r}
+plot_ly(E$sil_k, x = ~K, y = ~silueta, color = ~metodo, type = "scatter", mode = "lines+markers",
+        marker = list(size = 7), line = list(width = 2),
+        hovertext = ~paste0("<b>", metodo, "</b><br>", K, " grupos<br>silueta ",
+                            sub("\\.", ",", sprintf("%.3f", silueta))),
+        hoverinfo = "text") |>
+  layout(yaxis = list(title = "Silueta promedio"),
+         xaxis = list(title = "Número de grupos", dtick = 1),
+         legend = list(orientation = "h", y = -0.20)) |>
+  estilo(m = list(l = 60, r = 26, t = 10, b = 74))
+```
+
+### Embudo de datos: de la descarga a la tabla final
+
+```{r}
+knitr::kable(reg, col.names = c("Etapa", "Base", "Filas", "Nota"),
+             format.args = list(big.mark = " "))
+```
+
+Diccionario de países {data-icon="fa-list-ol"}
+=====================================
+
+Row
+-----------------------------------------------------------------------
+
+### Número con el que aparece cada país en los gráficos del artículo (las `r nrow(dicc)` filas, sin paginar)
+
+```{r}
+tabla(dicc[order(num), .(`N.º` = num, Código = iso3, País = pais, Grupo = grupo, Papel = rol)],
+      alto = "68vh")
+```

@@ -1,0 +1,61 @@
+iso3,baci_code,en_baci,fao_code,m49,nombre_fao,en_fao,en_eia,continente,sin_litoral,area_km2,nombre,region,en_las_tres
+ABW,533,TRUE,,,,FALSE,TRUE,America,0,193,Aruba,Caribbean,FALSE
+AIA,660,TRUE,,,,FALSE,FALSE,America,0,102,Anguila,Caribbean,FALSE
+AND,20,TRUE,,,,FALSE,FALSE,Europe,0,453,Andorra,Southern Europe,FALSE
+ANT,,FALSE,,,,FALSE,FALSE,America,0,960,,,FALSE
+ASM,16,TRUE,,,,FALSE,TRUE,,,,Samoa Americana,Polynesia,FALSE
+ATA,,FALSE,,,,FALSE,TRUE,,,,Antártida,,FALSE
+ATF,260,TRUE,,,,FALSE,FALSE,No,0,7829,Territorios Australes Franceses,,FALSE
+BDI,108,TRUE,,,,FALSE,TRUE,Africa,1,27834,Burundi,Eastern Africa,FALSE
+BEN,204,TRUE,,,,FALSE,TRUE,Africa,0,112622,Benín,Western Africa,FALSE
+BES,535,TRUE,,,,FALSE,FALSE,,,,Caribe neerlandés,Caribbean,FALSE
+BLM,652,TRUE,,,,FALSE,FALSE,,,,San Bartolomé,Caribbean,FALSE
+BMU,60,TRUE,,,,FALSE,TRUE,America,0,53,Bermudas,Northern America,FALSE
+BRN,96,TRUE,,,,FALSE,TRUE,Asia,0,5765,Brunéi,South-Eastern Asia,FALSE
+CAF,140,TRUE,,,,FALSE,TRUE,Africa,1,622984,República Centroafricana,Middle Africa,FALSE
+CCK,166,TRUE,,,,FALSE,FALSE,Pacific,0,14,Islas Cocos,,FALSE
+COK,184,TRUE,,,,FALSE,TRUE,Pacific,0,240,Islas Cook,Polynesia,FALSE
+CUW,531,TRUE,,,,FALSE,FALSE,,,,Curazao,Caribbean,FALSE
+CXR,162,TRUE,,,,FALSE,FALSE,Pacific,0,135,Isla de Navidad,,FALSE
+CYM,136,TRUE,,,,FALSE,TRUE,America,0,262,Islas Caimán,Caribbean,FALSE
+DMA,212,TRUE,,,,FALSE,TRUE,America,0,751,Dominica,Caribbean,FALSE
+ERI,232,TRUE,,,,FALSE,TRUE,Africa,0,121320,Eritrea,Eastern Africa,FALSE
+ESH,,FALSE,,,,FALSE,TRUE,Africa,0,266000,Sáhara Occidental,Northern Africa,FALSE
+FLK,238,TRUE,,,,FALSE,TRUE,America,0,12173,Islas Malvinas,South America,FALSE
+FRO,,FALSE,,,,FALSE,TRUE,Europe,0,1399,Islas Feroe,Northern Europe,FALSE
+GIB,292,TRUE,,,,FALSE,TRUE,Europe,0,7,Gibraltar,Southern Europe,FALSE
+GLP,,FALSE,,,,FALSE,TRUE,America,0,1780,Guadalupe,Caribbean,FALSE
+GNQ,226,TRUE,,,,FALSE,TRUE,Africa,0,28051,Guinea Ecuatorial,Middle Africa,FALSE
+GRL,304,TRUE,,,,FALSE,TRUE,America,0,2166086,Groenlandia,Northern America,FALSE
+GUF,,FALSE,,,,FALSE,TRUE,America,0,91000,Guayana Francesa,South America,FALSE
+GUM,316,TRUE,,,,FALSE,TRUE,,,,Guam,Micronesia,FALSE
+IOT,86,TRUE,,,,FALSE,FALSE,,,,Territorio Británico del Océano Índico,,FALSE
+JPN,392,TRUE,,,,FALSE,TRUE,Asia,0,377801,Japón,Eastern Asia,FALSE
+MHL,584,TRUE,127,584,Marshall Islands,TRUE,FALSE,Pacific,0,181,Islas Marshall,Micronesia,FALSE
+MLI,466,TRUE,,,,FALSE,TRUE,Africa,1,1240142,Mali,Western Africa,FALSE
+MNP,580,TRUE,,,,FALSE,TRUE,Pacific,0,477,Islas Marianas del Norte,Micronesia,FALSE
+MSR,500,TRUE,,,,FALSE,TRUE,America,0,102,Montserrat,Caribbean,FALSE
+MTQ,,FALSE,,,,FALSE,TRUE,America,0,1100,Martinica,Caribbean,FALSE
+MYT,175,TRUE,,,,FALSE,FALSE,,,,Mayotte,Eastern Africa,FALSE
+NFK,574,TRUE,,,,FALSE,FALSE,Pacific,0,35,Isla Norfolk,Australia and New Zealand,FALSE
+NIU,570,TRUE,,,,FALSE,TRUE,Pacific,0,260,Niue,Polynesia,FALSE
+PCN,612,TRUE,,,,FALSE,FALSE,Pacific,0,47,Islas Pitcairn,Polynesia,FALSE
+PLW,585,TRUE,,,,FALSE,FALSE,Pacific,0,487,Palaos,Micronesia,FALSE
+PRI,,FALSE,,,,FALSE,TRUE,America,0,9104,Puerto Rico,Caribbean,FALSE
+PSE,275,TRUE,,,,FALSE,TRUE,Asia,0,6256,Palestina,Western Asia,FALSE
+REU,,FALSE,,,,FALSE,TRUE,Africa,0,2517,Reunión,Eastern Africa,FALSE
+SDN,729,TRUE,,,,FALSE,TRUE,Africa,0,2505813,Sudán,Northern Africa,FALSE
+SGP,702,TRUE,,,,FALSE,TRUE,Asia,0,646,Singapur,South-Eastern Asia,FALSE
+SHN,654,TRUE,,,,FALSE,TRUE,Africa,0,410,Santa Elena,Western Africa,FALSE
+SMR,674,TRUE,,,,FALSE,FALSE,Europe,0,61,San Marino,Southern Europe,FALSE
+SOM,706,TRUE,,,,FALSE,TRUE,Africa,0,637657,Somalia,Eastern Africa,FALSE
+SPM,666,TRUE,,,,FALSE,TRUE,America,0,242,San Pedro y Miquelón,Northern America,FALSE
+SSD,728,TRUE,,,,FALSE,TRUE,,,,Sudán del Sur,Northern Africa,FALSE
+SXM,534,TRUE,,,,FALSE,FALSE,,,,Sint Maarten,Caribbean,FALSE
+TCA,796,TRUE,,,,FALSE,TRUE,America,0,430,Islas Turcas y Caicos,Caribbean,FALSE
+TCD,148,TRUE,,,,FALSE,TRUE,Africa,1,1284005,Chad,Middle Africa,FALSE
+TGO,768,TRUE,,,,FALSE,TRUE,Africa,0,56785,Togo,Western Africa,FALSE
+TKL,772,TRUE,,,,FALSE,FALSE,Pacific,0,10,Tokelau,Polynesia,FALSE
+VGB,92,TRUE,,,,FALSE,TRUE,America,0,153,Islas Vírgenes Británicas,Caribbean,FALSE
+VIR,,FALSE,,,,FALSE,TRUE,,,,Islas Vírgenes de EE. UU.,Caribbean,FALSE
+WLF,876,TRUE,,,,FALSE,FALSE,Pacific,0,274,Wallis y Futuna,Polynesia,FALSE

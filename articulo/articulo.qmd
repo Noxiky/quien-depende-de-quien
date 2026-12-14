@@ -1,0 +1,313 @@
+---
+title: "¿Quién depende de quién? Autosuficiencia, valor agregado y dependencia comercial en alimentos, energía y minería, 2012-2023"
+subtitle: "Who depends on whom? Self-sufficiency, value added and trade dependence in food, energy and mining, 2012-2023"
+author:
+  - name: "Anton Edwin Jimenez Akimov"
+    affiliation: 'Universidad Católica Boliviana "San Pablo", La Paz'
+  - name: "Sebastian Edlin Aguilar Duran"
+    affiliation: 'Universidad Católica Boliviana "San Pablo", La Paz'
+  - name: "Vladimir Huascar Luna Villca"
+    affiliation: 'Universidad Católica Boliviana "San Pablo", La Paz'
+date: 2026-12-13
+date-format: "D [de] MMMM [de] YYYY"
+lang: es
+bibliography: ../references.bib
+csl: apa.csl
+format:
+  pdf:
+    papersize: letter
+    fontsize: 10pt
+    linestretch: 1.0
+    geometry: [margin=2cm]
+    number-sections: true
+    colorlinks: true
+    fig-pos: "H"
+    include-in-header:
+      text: |
+        \usepackage{float}
+        \renewcommand{\arraystretch}{1.15}
+        \usepackage{caption}
+        \captionsetup{font=small,labelfont=bf}
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+library(data.table)
+pd <- "../data/processed"; fg <- "../fig"
+C <- readRDS(file.path(pd, "clusters.rds")); panel <- C$panel
+A <- readRDS(file.path(pd, "afm.rds"))
+E <- readRDS(file.path(pd, "extensiones.rds"))
+casos <- readRDS(file.path(pd, "casos.rds"))
+DP <- readRDS(file.path(pd, "dependencia.rds"))
+dicc <- fread(file.path(pd, "diccionario_paises.csv"))
+dep <- fread(file.path(pd, "dependencia_paises.csv"))
+cal <- fread(file.path(pd, "calidad_agrupamiento.csv"))
+rob <- fread(file.path(pd, "robustez_ari.csv"))
+reg <- fread(file.path(pd, "registro_etl.csv"))
+v <- readRDS(file.path(pd, "validacion_cereales.rds"))[, dif := idr_propio - idr_fao]
+vv <- v[abs(idr_fao) <= 100 & abs(idr_propio) <= 100]
+f2 <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
+coma <- function(s) sub("\\.", ",", s)
+pc <- function(x) round(100 * x)
+n_grp <- dicc[, .N, by = grupo]
+ng <- function(g) n_grp[grupo == g]$N
+g_eem <- "Exportadores de energía y minerales"; g_epi <- "Exportadores primarios que importan energía e insumos"
+g_iim <- "Industrializados que importan materias primas"
+tip <- merge(C$tipicos, dicc[, .(iso3, pais)], by = "iso3")
+ai <- casos$autosuf_indep
+cuad <- function(x, y) fcase(x >= 0 & y >= 0, "A", x >= 0, "B", y >= 0, "C", default = "D")
+ai[, qa := cuad(alim, fert)][, qe := cuad(ener, refi)]
+ca <- table(ai$qa); ce <- table(ai$qe)
+med <- ai[, .(refi = median(refi), fert = median(fert), ener = median(ener)), by = grupo]
+sm <- casos$socios; ru <- casos$rusia
+n_baci <- reg[base == "BACI" & grepl("extracción", etapa)]$filas
+fc <- E$flujos_chicos
+d <- function(i, col) dep[iso3 == i][[col]]
+a <- function(i, col) ai[iso3 == i][[col]]
+pr <- DP$proveedores
+ps <- function(i) pr[exp == i]
+sec <- as.data.table(DP$por_sector)
+sn <- function(s, i) sec[sector == s & exp == i]
+sg <- as.data.table(DP$socios_grupo)
+rho_e <- cor(merge(DP$dep, ai[, .(iso3, ener)], by = "iso3")[, .(n10, ener)], method = "spearman")[1, 2]
+```
+
+**Resumen.** Este artículo clasifica `r uniqueN(panel$iso3)` países según su autosuficiencia y su dependencia comercial en alimentos, energía y minería entre 2012 y 2023, y mide de qué proveedores depende cada uno. Se combinan `r round(n_baci / 1e6)` millones de flujos bilaterales de BACI con los balances alimentarios de FAOSTAT y los datos de energía de la EIA, en un panel de `r nrow(panel)` observaciones país-año con 21 indicadores. Un análisis factorial múltiple resume los indicadores en tres ejes y el agrupamiento PAM identifica `r C$k_final` tipos de países. Bolivia queda entre los exportadores de energía y minerales, pero importa casi todo su diésel. `r DP$n80` de `r nrow(pr)` proveedores concentran el 80 % de lo que importan los países, y los proveedores de los que más países dependen tienen compras diversificadas. Ser autosuficiente en un producto no implica serlo en sus insumos.
+
+**Palabras clave:** autosuficiencia, dependencia comercial, valor agregado, análisis factorial múltiple, agrupamiento.
+
+**Abstract.** This article classifies `r uniqueN(panel$iso3)` countries by their self-sufficiency and trade dependence in food, energy and mining between 2012 and 2023, and measures which suppliers each one depends on. It combines `r round(n_baci / 1e6)` million bilateral flows from BACI with FAOSTAT food balance sheets and EIA energy data into a panel of `r nrow(panel)` country-year observations and 21 indicators. A multiple factor analysis summarises them in three axes, and PAM clustering yields `r C$k_final` country types. Bolivia belongs to the energy and mineral exporters but imports almost all its diesel. `r DP$n80` of `r nrow(pr)` suppliers account for 80% of what countries import, and the suppliers most countries depend on have diversified purchases. Self-sufficiency in a product does not imply self-sufficiency in its inputs.
+
+**Keywords:** self-sufficiency, trade dependence, value added, multiple factor analysis, clustering. **Códigos JEL:** F14, Q17, Q37, C38.
+
+# Introducción
+
+La pandemia de 2020 y la invasión de Ucrania en 2022 mostraron el costo de depender de pocos proveedores en bienes básicos. Fertilizantes, trigo, gas y diésel subieron de precio o dejaron de llegar a países que no los producían. El debate entre especializarse y comerciar [@ricardo1817] o producir una parte de lo que se consume, como la meta de Singapur de producir el 30 % de sus alimentos hacia 2030 [@clapp2017], volvió a tener consecuencias prácticas.
+
+Este trabajo separa dos ideas que suelen tratarse juntas. Un país es **autosuficiente** en un bien cuando produce lo que consume. Es **independiente** cuando tampoco depende del exterior para los insumos o para el producto procesado. Un país puede producir su energía y comprar afuera su diésel, o producir sus cereales con fertilizantes importados.
+
+Las preguntas son tres: qué perfiles de autosuficiencia y dependencia existen entre países en alimentos, energía y minería; en qué perfil está Bolivia y qué países se le parecen; y de qué proveedores depende el resto del mundo. El aporte es una tipología construida con miles de observaciones, que mira tres sectores a la vez, separa producto de insumo y materia prima de bien elaborado, considera la concentración de compradores además de la de proveedores, y ubica a los países de los que otros dependen. El alcance es descriptivo: no se atribuyen causas ni se juzga qué perfil es mejor.
+
+# Revisión de literatura
+
+**Especialización y autosuficiencia.** La ventaja comparativa [@ricardo1817] predice que cada país produce aquello en lo que es relativamente más eficiente y compra el resto. La literatura sobre seguridad y soberanía alimentaria [@clapp2017] señala que esa especialización expone a los importadores a choques de precio y a restricciones de exportación.
+
+**Distancia y perecibilidad.** @vonthunen1826 explica que los bienes perecederos o de flete caro se producen cerca de donde se consumen. Las áreas de mercado de @fetter1924 y @hotelling1929 sugieren que un país ubicado entre dos proveedores puede abastecerse de ambos, mientras que uno con un solo vecino queda atado a él.
+
+**Materia prima y valor agregado.** @prebisch1950 y @singer1950 describen una periferia que exporta productos primarios y compra manufacturas. En energía y minería esto se traduce en exportar crudo o mineral e importar refinados o metal elaborado.
+
+**Concentración.** @hirschman1945 muestra que depender de pocos socios da poder al socio y propone el índice de concentración que se usa aquí. @farrell2019 extienden la idea a redes en que unos pocos nodos controlan los flujos.
+
+**Tipologías con métodos no supervisados.** Clasificar países con componentes principales y agrupamiento es habitual en estudios de desarrollo. El procedimiento habitual reduce primero las dimensiones, verifica que exista estructura de grupos con el estadístico de Hopkins, agrupa con varios métodos y valida el resultado con la silueta [@rousseeuw1987; @kaufman1990] y con la estabilidad ante remuestreos [@hennig2007].
+
+# Datos
+
+```{r tab-datos}
+knitr::kable(data.table(
+  Base = c("BACI HS12 v202601", "FAOSTAT", "EIA", "CEPII GeoDist", "UNSD HS-BEC"),
+  Significado = c("Base pour l'Analyse du Commerce International (CEPII)", "Food and Agriculture Organization Corporate Statistical Database",
+                  "U.S. Energy Information Administration", "Centre d'Études Prospectives et d'Informations Internationales, base de distancias",
+                  "División de Estadística de la ONU: Sistema Armonizado (HS) y Grandes Categorías Económicas (BEC)"),
+  Contenido = c("Comercio bilateral por producto, 2012-2023", "Balances alimentarios en kcal; dependencia de cereales",
+                "Producción y consumo de petróleo, gas y carbón", "Continente y mediterraneidad", "Bien primario o procesado"),
+  Uso = c("Saldos, etapas, socios", "Autosuficiencia alimentaria; validación", "Autosuficiencia energética", "Suplementarias", "Valor agregado")),
+  caption = "Fuentes de datos", booktabs = TRUE) |>
+  kableExtra::kable_styling(font_size = 8, latex_options = "hold_position") |>
+  kableExtra::column_spec(2, width = "5.2cm") |> kableExtra::column_spec(3, width = "3.6cm") |> kableExtra::column_spec(4, width = "3cm")
+```
+
+BACI [@gaulier2010] reconcilia lo que declara cada exportador con lo que declara cada importador. Se leen `r format(n_baci, big.mark = "")` flujos, un año a la vez y agregando por sector al leer, para no cargar 4,6 GB en memoria. La FAO [@fao2017] aporta `r format(reg[grepl("FAOSTAT", base) & grepl("extracción", etapa)]$filas, big.mark = "")` filas de balances, la EIA [@eia2025] `r format(reg[base == "EIA" & grepl("extracción", etapa)]$filas, big.mark = "")` series y GeoDist [@mayer2011] la ubicación de cada país. Las bases usan códigos de país distintos (números propios en BACI, M49 en la FAO, ISO3 en la EIA y códigos antiguos en GeoDist); una tabla de equivalencias las une por el código ISO3. Se corrigen casos como Taiwán, que BACI registra como "Other Asia, nes", y el agregado "China" de la FAO, que suma China continental, Taiwán, Hong Kong y Macao.
+
+La unidad es el país-año. El panel final tiene `r nrow(panel)` observaciones de `r uniqueN(panel$iso3)` países sin datos faltantes. Cada variable lleva una media móvil de tres años, como hace la FAO, para quitar el ruido de cosechas e inventarios; los gráficos usan el promedio del trienio 2021-23. Cuba y Corea del Norte tienen datos solo hasta 2019 y 2018; entran al agrupamiento pero no a las figuras de 2021-23, que muestran 173 países. La FAO no publica balances de Japón, Singapur, Chad, Sudán y otros países; esos casos se tratan aparte con la distancia de Gower.
+
+# Metodología
+
+## Flujo de trabajo
+
+El trabajo sigue el esquema CRISP-DM [@chapman2000]: comprensión del problema (la distinción entre autosuficiencia e independencia), comprensión de los datos (cobertura y códigos), preparación (unión, filtrado y variables), modelado (AFM y agrupamiento), evaluación (silueta, estabilidad, robustez y validación con la FAO) y despliegue (tablero interactivo).
+
+## Variables
+
+Se construyen 21 variables activas en seis bloques: autosuficiencia alimentaria en nueve grupos de alimentos; autosuficiencia en petróleo, gas y carbón; cadena del petróleo (crudo y refinados); cadena minera (mineral, metal y metal elaborado); fertilizantes; y concentración y valor agregado. La autosuficiencia se mide como balance acotado entre producción $P$ y consumo $C$, y el comercio como saldo normalizado entre exportaciones $X$ e importaciones $M$:
+
+$$B = \frac{P - C}{P + C}, \qquad NTB = \frac{X - M}{X + M}, \qquad B,\ NTB \in [-1,\ 1] \qquad (1)$$
+
+Un valor de $-1$ significa que el país importa todo, $0$ que produce (o exporta) lo mismo que consume (o importa) y $+1$ que exporta todo. Estas formas se eligen por cuatro razones. Primero, no dependen de la unidad: kilocalorías, billones de BTU y dólares quedan en la misma escala, lo que permite comparar sectores. Segundo, no dependen del tamaño del país: Bolivia y Rusia se comparan por la dirección de su comercio y no por su volumen. Tercero, son simétricas: la tasa de autosuficiencia de la FAO, $SSR = 100\,P/C$, va de 0 a infinito, de modo que producir el doble da 200 % y producir la mitad da 50 %; el balance lleva ambos casos a $+1/3$ y $-1/3$. Ambas medidas se relacionan por $SSR = 100\,(1 + B)/(1 - B)$. Cuarto, al estar acotadas, ningún país extremo domina las distancias del análisis multivariado. El saldo normalizado es una medida habitual de ventaja comparativa revelada [@lafay1992].
+
+La concentración de socios se mide con el índice de Herfindahl-Hirschman, $HHI = \sum_p w_p^2$, donde $w_p$ es la participación del socio $p$: vale 1 con un solo socio y se acerca a 0 con muchos socios pequeños. La proporción de bienes primarios en las exportaciones sale de la clasificación BEC. El comercio minero se expresa a precios constantes: cada flujo se valora con el valor unitario promedio de su producto entre 2015 y 2019, de modo que una variación de precios no aparece como una variación de cantidades.
+
+**Flujos chicos.** Un saldo sobre flujos muy pequeños exagera: un país que no produce carbón e importa una cantidad mínima aparece con $-1$, como si dependiera por completo. Se fija un umbral: si una fuente de energía pesa menos del 1 % del consumo energético del país, o una etapa comercial menos del 0,1 % de su comercio en los cuatro sectores, su saldo se fija en 0 ("no participa") y se guarda una marca. Las marcas no entran en la distancia; se usan para describir los grupos.
+
+**Dependencia bilateral.** Para cada país importador $j$ se calcula la participación de cada proveedor $i$ en sus importaciones de los cuatro sectores, $w_{ij} = M_{ij} / \sum_i M_{ij}$, en dólares (el comercio bilateral solo existe en valor). Un país "depende" de un proveedor si este le vende al menos el 10 % de lo que importa.
+
+## Análisis factorial múltiple
+
+Los bloques tienen distinto número de variables: nueve de alimentos y una de fertilizantes. En un PCA simple el bloque de alimentos pesaría nueve veces más. El análisis factorial múltiple [@escofier2008], implementado en FactoMineR [@le2008], divide cada bloque entre su primer valor propio para que todos aporten lo mismo; es el mismo principio que los pesos $w_m$ de la distancia de Gower. Se retienen los ejes con valor propio mayor que 1.
+
+## Agrupamiento y validación
+
+PAM es el método principal (usa medoides, que son países reales, y es más robusto a atípicos), con Ward [@ward1963] y $k$-means como comparación, sobre los ejes retenidos del AFM. Antes se verifica la tendencia a agruparse con el estadístico de Hopkins [@hopkins1954], año por año para no repetir países. $K$ se elige con una regla fijada de antemano: la mayor silueta promedio entre los $K$ cuyo grupo menos estable supera 0,8 en el índice de Jaccard, con 20 remuestreos bootstrap de CLARA, la variante de PAM para bases grandes [@hennig2007]. Como cada país aparece hasta doce veces, la estabilidad se verifica además con un remuestreo por país, en el que cada réplica toma países con reemplazo junto con todos sus años, y con un agrupamiento de un solo punto por país en 2021-23. La robustez se mide con el índice de Rand ajustado [@hubert1985] frente a otros métodos, a la distancia de Gower [@gower1971] y a quitar los países de menos de un millón de habitantes. Se comparan además los enlaces simple, completo, promedio, Ward y DIANA con la correlación cofenética y el coeficiente aglomerativo [@kaufman1990; @maechler2024]. La semilla está fija en todo el código [@rcore2026; @kassambara2020].
+
+# Resultados
+
+```{r fig-etl, fig.cap="Embudo de datos: de los flujos originales al panel país-año.", out.width="55%"}
+knitr::include_graphics(file.path(fg, "01_embudo_etl.png"))
+```
+
+## Validación
+
+Antes del análisis propio se replica la dependencia de importación de cereales que publica la FAO. Con importaciones netas, la mediana de la diferencia entre el cálculo propio y el publicado es `r f2(median(v$dif))` puntos, el `r round(100 * mean(abs(v$dif) <= 5))` % de los `r nrow(v)` país-año queda a menos de 5 puntos y la correlación es `r f2(cor(vv$idr_fao, vv$idr_propio), 3)`.
+
+## Estructura (AFM)
+
+```{r}
+eig <- A$eig; ctb <- round(A$afm$group$contrib[, 1:3], 1)
+```
+
+El AFM retiene `r A$m_ret` ejes, que explican el `r f2(eig$pct_acum[A$m_ret], 1)` % de la inercia (figura 2). El primero (`r f2(eig$pct[1], 1)` %) opone a los exportadores primarios con comercio concentrado frente a los industriales que exportan valor agregado; lo forman sobre todo la cadena minera (`r coma(ctb[4, 1])` %), la del petróleo (`r coma(ctb[3, 1])` %) y la concentración (`r coma(ctb[6, 1])` %). Corresponde a la oposición entre centro y periferia de @prebisch1950. El segundo (`r f2(eig$pct[2], 1)` %) mide la potencia petrolera: crudo, refinados y energía. El tercero (`r f2(eig$pct[3], 1)` %) es la autosuficiencia alimentaria: el bloque de alimentos aporta el `r coma(ctb[1, 3])` %. Que los alimentos formen un eje propio indica que la autosuficiencia alimentaria varía con independencia de la riqueza en energía o minerales.
+
+```{r fig-afm, fig.cap="Aporte de cada bloque a los tres ejes del AFM. Línea punteada: aporte si todos los bloques pesaran igual.", out.width="86%"}
+knitr::include_graphics(file.path(fg, "06_5_afm_bloques.png"))
+```
+
+## Tipos de países
+
+El estadístico de Hopkins por año está entre `r sub("-", " y ", coma(coma(cal[grepl("Hopkins por", indicador)]$valor)))`, frente a `r coma(cal[grepl("control", indicador)]$valor)` con datos uniformes en el mismo rango: hay estructura de grupos. La regla de selección da $K = `r C$k_final`$, con silueta `r coma(cal[1]$valor)`, Jaccard medio `r coma(cal[3]$valor)` y $R^2 = BSS/TSS =$ `r coma(cal[2]$valor)`. La silueta corresponde a una estructura débil en la escala de @kaufman1990: los países forman un continuo con fronteras que se solapan. El remuestreo por filas sobrestima la estabilidad, porque cada muestra contiene varios años del mismo país. Con el remuestreo por país, el Jaccard medio baja a `r coma(cal[grepl("por país \\(100", indicador)]$valor)` y el del grupo menos estable a `r coma(cal[grepl("por país del grupo", indicador)]$valor)`, por encima del umbral de 0,75 con el que @hennig2007 califica un grupo como estable y por debajo del 0,8 de la regla de selección. El agrupamiento con un punto por país en 2021-23 da una silueta de `r coma(cal[grepl("un punto por país", indicador)]$valor)` y coincide con el del panel (Rand ajustado `r f2(rob$ARI[6])`), de modo que repetir los años no infla la silueta.
+
+```{r fig-plano, fig.cap="Países en el plano del AFM, 2021-23. El número de cada círculo identifica al país en el anexo y en el diccionario del tablero; cuadrados: casos especiales; rombos: país típico (medoide) de cada grupo. El plano muestra los ejes 1 y 2; el agrupamiento y las distancias usan los tres ejes retenidos.", out.width="100%"}
+knitr::include_graphics(file.path(fg, "07_2_grupos_plano_dim1_dim2.png"))
+```
+
+Los tres tipos (figura 3) son:
+
+- **`r g_eem`** (`r ng(g_eem)` países): exportan crudo, gas y minerales, con exportaciones primarias y concentradas. Incluye a Rusia, Arabia Saudí, Noruega, Kazajistán, Brasil, Argentina, Colombia y Bolivia. Su país típico es `r tip[grupo == g_eem]$pais`, que exporta casi todo su crudo (saldo `r f2(C$panel[iso3 == "VEN" & anio == 2022]$cad_crudo)`) e importa alimentos (`r f2(a("VEN", "alim"))`); su principal proveedor es Brasil (`r pc(d("VEN", "w_prov"))` % de sus importaciones).
+- **`r g_epi`** (`r ng(g_epi)` países): exportan minerales y otros primarios, pero importan petróleo, refinados y fertilizantes. Incluye a Chile, Perú, Australia, Indonesia, Paraguay, México, Mongolia y muchas islas. Su país típico es `r tip[grupo == g_epi]$pais`: exporta mineral (`r f2(C$panel[iso3 == "LAO" & anio == 2022]$min_mineral)`), importa todo su combustible refinado (`r f2(a("LAO", "refi"))`) y compra el `r pc(d("LAO", "w_prov"))` % de lo que importa a Tailandia.
+- **`r g_iim`** (`r ng(g_iim)` países): importan materias primas y energía y exportan bienes elaborados. Incluye a China, Estados Unidos, Alemania, India y Corea del Sur. Su país típico es `r tip[grupo == g_iim]$pais`: importa energía (`r f2(a("HRV", "ener"))`), está cerca del equilibrio en alimentos (`r f2(a("HRV", "alim"))`) y reparte sus compras entre muchos socios (HHI `r f2(d("HRV", "hhi_imp"))`; Italia, el mayor, aporta el `r pc(d("HRV", "w_prov"))` %).
+
+Las fronteras se ven en los pares de países cercanos que caen en grupos distintos. El par más cercano entre grupos es Australia y Bolivia: ambos exportan mineral y metal, son autosuficientes en energía e importan casi todos sus refinados (`r f2(a("AUS", "refi"))` y `r f2(a("BOL", "refi"))`). Bolivia queda con los exportadores de energía por su gas y su crudo; Australia, con los primarios, por el peso del mineral en sus exportaciones (`r pc(C$panel[iso3 == "AUS" & anio == 2022]$exp_primario)` % primario). Ghana y Mozambique son otro par en la frontera: Ghana exporta crudo y oro, y Mozambique carbón y gas.
+
+```{r tab-rob}
+te <- E$tabla_enlaces[order(-silueta), .(Método = metodo, Silueta = f2(silueta, 3), `% negativos` = f2(100 * negativos, 1), `Grupo menor` = grupo_min,
+                          Cofenética = ifelse(is.na(cofenetica), "", f2(cofenetica, 3)), AC = ifelse(is.na(coef_aglomerativo), "", f2(coef_aglomerativo, 3)))]
+knitr::kable(te, caption = sprintf("Comparación de métodos con K = %d (AC: coeficiente aglomerativo; en DIANA, divisivo)", C$k_final), booktabs = TRUE)
+```
+
+La comparación de métodos (tabla 2) confirma las fronteras difusas: ninguno llega a 0,40 de silueta y el enlace simple encadena casi todo en un solo grupo, como se espera cuando los datos forman un continuo. PAM tiene la mayor silueta y la menor proporción de países mal asignados. La partición es robusta a quitar los países pequeños (Rand ajustado `r f2(rob$ARI[4])`) y coincide en buena parte con $k$-means (`r f2(rob$ARI[2])`) y con Gower con pesos por bloque (`r f2(rob$ARI[3])`); con Ward el acuerdo es menor (`r f2(rob$ARI[1])`). Igualar el peso de los bloques cambia el resultado frente al PCA simple (`r f2(rob$ARI[5])`), lo que confirma el efecto del desequilibrio de bloques. El dendrograma híbrido (Ward sobre 100 centros de $k$-means), que permite leer un árbol de `r nrow(panel)` observaciones, reproduce la partición con un acuerdo de `r f2(E$acuerdo_hibrido)`.
+
+**Países sin balance de la FAO.** La distancia de Gower compara solo las variables que ambos países tienen ($\delta = 0$ en las faltantes). Con ella, Japón queda entre los industrializados (sus vecinos más cercanos son Francia, Corea del Sur y Taiwán), igual que Singapur (Alemania, Eslovaquia y Suiza).
+
+**Flujos chicos.** Las marcas se reparten distinto según el grupo: el `r round(fc[variable == "ener_gas" & grupo == g_epi]$pct)` % de los exportadores primarios que importan energía casi no produce ni consume gas, frente al `r round(fc[variable == "ener_gas" & grupo == g_eem]$pct)` % de los exportadores de energía.
+
+## Autosuficiencia frente a independencia
+
+```{r fig-ai, fig.cap="Autosuficiencia frente a independencia, 2021-23. Zona amarilla: produce lo que consume pero depende del exterior para el insumo o el procesado. Círculos blancos: flujo chico en el eje vertical.", out.width="88%"}
+knitr::include_graphics(file.path(fg, "08_3_autosuficiencia_vs_independencia.png"))
+```
+
+**Alimentos.** Solo `r ca["A"]` países son autosuficientes y además exportan fertilizantes: Rusia, Canadá, Bielorrusia, Lituania y Laos. Otros `r ca["B"]` producen la comida que consumen pero importan sus fertilizantes (zona amarilla): Argentina, Brasil, Australia, Paraguay, India, Francia, Polonia y Ucrania, entre otros. Son grandes productores de alimentos que dependen de un insumo que compran a pocos proveedores (sección 5.6). El cuadrante opuesto (`r ca["C"]` países) reúne a quienes importan comida pero exportan fertilizantes: China, Alemania, Países Bajos, Marruecos, Arabia Saudí y Chile. Bolivia y Kazajistán están casi en el centro del eje horizontal: producen aproximadamente las mismas calorías que consumen.
+
+**Energía.** El cuadrante A (`r ce["A"]` países) agrupa a los productores que también refinan: los países del golfo Pérsico, Noruega, Rusia, Kazajistán y Estados Unidos. La zona amarilla (`r ce["B"]` países) reúne a quienes producen más energía de la que consumen pero importan refinados: Bolivia, Brasil, Colombia, Ecuador, Venezuela, Nigeria, Angola, Australia y Mongolia. Bolivia tiene un balance energético de `r f2(a("BOL", "ener"))` y un saldo de refinados de `r f2(a("BOL", "refi"))`: exporta gas e importa casi todo su diésel y gasolina. Nigeria es el caso más marcado: exporta crudo (`r f2(a("NGA", "ener"))` de balance) e importa refinados (`r f2(a("NGA", "refi"))`), sobre todo desde Bélgica y los Países Bajos. El cuadrante C (`r ce["C"]` países) es el de los refinadores: China, India, Corea del Sur, Países Bajos, Bélgica, Italia y España importan crudo y exportan combustible.
+
+Casi todos los puntos verdes (exportadores primarios que importan energía) están en la parte baja de ambos gráficos. Es el rasgo que define a ese grupo: su mediana es `r f2(med[grupo == g_epi]$refi)` en refinados y `r f2(med[grupo == g_epi]$fert)` en fertilizantes, frente a `r f2(med[grupo == g_eem]$refi)` y `r f2(med[grupo == g_eem]$fert)` en los exportadores de energía. Venden materia prima y compran casi todo el combustible y el fertilizante que usan. Cerca del origen del gráfico de energía quedan Egipto, Malasia y Surinam, que producen casi lo mismo que consumen y tienen un comercio de refinados equilibrado.
+
+## Tres formas de depender
+
+Los países más parecidos a Bolivia en el plano del AFM son `r paste(head(casos$vecinos[order(distancia)]$nombre, 5), collapse = ", ")`. Bolivia comparte con ellos la exportación de energía y minerales con poco valor agregado. Su comercio está diversificado: el HHI de sus compradores es `r f2(sm[pais == "Bolivia" & flujo == "Exportaciones a"]$hhi[1])` y el de sus proveedores `r f2(sm[pais == "Bolivia" & flujo == "Importaciones desde"]$hhi[1])`. Su principal proveedor es Chile (`r pc(d("BOL", "w_prov"))` %), que le vende sobre todo combustible refinado, y su principal comprador es India (`r pc(d("BOL", "w_comp"))` %), que le compra oro.
+
+Mongolia, sin litoral y entre dos vecinos, es el caso opuesto: China recibe el `r round(100 * sm[pais == "Mongolia" & socio == "China" & flujo == "Exportaciones a"]$w)` % de sus exportaciones (HHI `r f2(sm[pais == "Mongolia" & flujo == "Exportaciones a"]$hhi[1])`) y Rusia aporta el `r round(100 * sm[pais == "Mongolia" & socio == "Rusia" & flujo == "Importaciones desde"]$w)` % de sus importaciones (HHI `r f2(sm[pais == "Mongolia" & flujo == "Importaciones desde"]$hhi[1])`). Es la situación que describen @hotelling1929 y @hirschman1945 para un país con un solo comprador y un solo proveedor. Kazajistán (`r pc(d("KAZ", "w_prov"))` % desde Rusia) y Laos (`r pc(d("LAO", "w_prov"))` % desde Tailandia) muestran el mismo patrón.
+
+```{r fig-socios, fig.cap="Mongolia y Bolivia: concentración de socios comerciales, 2021-23.", out.width="64%"}
+knitr::include_graphics(file.path(fg, "08_4_mongolia_bolivia_socios.png"))
+```
+
+Rusia cambió de destino. La Unión Europea recibía el `r round(100 * ru[t == 2012 & destino == "Unión Europea (27)"]$w)` % de sus exportaciones de estos sectores en 2012 y el `r round(100 * ru[t == 2023 & destino == "Unión Europea (27)"]$w)` % en 2023; China pasó del `r round(100 * ru[t == 2012 & destino == "China"]$w)` % al `r round(100 * ru[t == 2023 & destino == "China"]$w)` % e India del `r round(100 * ru[t == 2012 & destino == "India"]$w)` % al `r round(100 * ru[t == 2023 & destino == "India"]$w)` %. Desde 2022 sus flujos en BACI salen de lo que declaran sus socios. 
+
+De los `r nrow(C$mov)` países presentes en los tres trienios, `r nrow(C$mov[(cambia)])` cambian de grupo entre 2012-14 y 2021-23. Seis pasan de los industrializados a los exportadores primarios, entre ellos Chile y Zambia, y cinco hacen el recorrido inverso, como Uruguay y Senegal. Argentina, Brasil, Ghana y Papúa Nueva Guinea se suman a los exportadores de energía y minerales, mientras Egipto, Malasia, Túnez y Vietnam pasan de ese grupo a los industrializados.
+
+## ¿De quién depende el mundo?
+
+```{r fig-pareto, fig.cap="Los 30 mayores proveedores de los 173 países con datos en 2021-23. Barras: participación; línea: acumulado; número: países que le compran al menos el 10 % de sus importaciones.", out.width="76%"}
+knitr::include_graphics(file.path(fg, "08_6_pareto_proveedores.png"))
+```
+
+La dependencia está concentrada (figura 6): `r DP$n80` de los `r nrow(pr)` proveedores (`r pc(DP$n80 / nrow(pr))` %) venden el 80 % de lo que importan los países del panel, cerca de la regla 80/20 de Pareto. Estados Unidos es el mayor proveedor (`r f2(100 * ps("USA")$sh, 1)` %) y el país del que más países dependen: `r ps("USA")$n10` le compran al menos el 10 % de sus importaciones y para `r ps("USA")$n_top` es el primer proveedor. Le siguen Rusia (`r ps("RUS")$n10` países dependientes, primer proveedor de `r ps("RUS")$n_top`), Emiratos Árabes Unidos (`r ps("ARE")$n10`), India (`r ps("IND")$n10`) y China (`r ps("CHN")$n10`). Canadá vende casi tanto como China, pero solo Estados Unidos depende de él, de modo que el volumen vendido no indica cuántos países dependen de un proveedor.
+
+```{r fig-mapa-prov, fig.cap="Proveedor principal de cada país, 2021-23. Más intenso = mayor participación.", out.width="76%"}
+knitr::include_graphics(file.path(fg, "08_8_mapa_proveedor_principal.png"))
+```
+
+El mapa (figura 7) muestra zonas de influencia. Estados Unidos es el primer proveedor de casi toda América, desde Canadá y México hasta Colombia y Perú. Rusia lo es de Asia Central, el Cáucaso, Bielorrusia, Mongolia y buena parte de Europa del Este, y también de India, Italia y Turquía. Emiratos Árabes Unidos abastece al golfo, a Pakistán y a gran parte de África oriental, sobre todo con combustible reexportado. Sudáfrica es el centro de su región: Lesoto le compra el `r pc(d("LSO", "w_prov"))` % de lo que importa y Botsuana el `r pc(d("BWA", "w_prov"))` %. India abastece a Nepal (`r pc(d("NPL", "w_prov"))` %) y Bután (`r pc(d("BTN", "w_prov"))` %), y Singapur al sudeste asiático. Son los patrones de vecindad que anticipan @vonthunen1826 y @hotelling1929.
+
+```{r fig-sector, fig.cap="Mayores proveedores por sector, 2021-23.", out.width="90%"}
+knitr::include_graphics(file.path(fg, "08_7_proveedores_por_sector.png"))
+```
+
+Por sector (figura 8), los proveedores principales cambian. En alimentos, Estados Unidos (`r sn("Alimentos", "USA")$n10` países) y Brasil (`r sn("Alimentos", "BRA")$n10`) son los proveedores de los que más países dependen. En energía, Estados Unidos (`r sn("Energía", "USA")$n10`), Rusia (`r sn("Energía", "RUS")$n10`), Emiratos (`r sn("Energía", "ARE")$n10`) y Arabia Saudí (`r sn("Energía", "SAU")$n10`). En minería, China vende al menos el 10 % de lo que importan `r sn("Minería", "CHN")$n10` países, casi todo metal elaborado. En fertilizantes, Rusia abastece a `r sn("Fertilizantes", "RUS")$n10` países y China a `r sn("Fertilizantes", "CHN")$n10`: Rusia o China están entre los dos primeros proveedores de fertilizante de Brasil, India, Argentina, Australia, Paraguay y Tailandia, todos en la zona amarilla de la figura 4. Brasil, por ejemplo, compra el 24 % de su fertilizante a Rusia.
+
+```{r fig-grupos, fig.cap="¿Con quién comercia cada tipo de país? Parte del comercio de cada grupo que viene de cada socio o va hacia él, 2021-23.", out.width="72%"}
+knitr::include_graphics(file.path(fg, "08_9_socios_por_grupo.png"))
+```
+
+Por grupo (figura 9), China es el primer destino de los tres tipos de países: recibe el `r pc(sg[g == g_epi & socio == "China" & flujo == "Exporta a"]$w)` % de lo que exportan los primarios que importan energía y el `r pc(sg[g == g_eem & socio == "China" & flujo == "Exporta a"]$w)` % de lo que exportan los de energía y minerales. Estados Unidos es el primer proveedor de ambos grupos exportadores, en buena parte por México, Centroamérica y el Caribe. Los industrializados son los más diversificados: sus cinco mayores proveedores suman el `r pc(sum(head(sg[g == g_iim & flujo == "Importa desde"][order(-w)]$w, 5)))` % de lo que compran, y el mayor es Rusia.
+
+¿Los países de los que el mundo depende dependen a su vez de otro? Los datos indican que no. La correlación de Spearman entre el número de países que dependen de un proveedor y el peso del principal proveedor de ese mismo país es `r f2(DP$rho)`. Estados Unidos, Rusia, Emiratos, India y China compran a muchos socios: su principal proveedor pesa entre el `r pc(d("ARE", "w_prov"))` % y el `r pc(d("USA", "w_prov"))` % de sus importaciones. En el otro extremo, los países más dependientes (Lesoto, Bután, Botsuana, Mongolia, Antigua y Barbuda) no son el proveedor importante de ningún otro país. Además, los proveedores centrales tienden a ser autosuficientes en energía (Spearman `r f2(rho_e)` entre países dependientes y balance energético). La relación es asimétrica, porque los proveedores centrales compran a muchos socios y los países más dependientes no abastecen a nadie. México y Canadá son una excepción parcial: dependen de Estados Unidos como proveedor (`r pc(d("MEX", "w_prov"))` % y `r pc(d("CAN", "w_prov"))` %) y también como comprador (`r pc(d("MEX", "w_comp"))` % y `r pc(d("CAN", "w_comp"))` %). El anexo detalla el proveedor y el comprador principal de los países con más comercio; la tabla de los 173 países está en el tablero.
+
+# Discusión
+
+Los resultados coinciden con @prebisch1950 y @singer1950 en que el primer eje separa a quienes exportan materia prima de quienes exportan bienes elaborados. La autosuficiencia alimentaria aparece como un eje propio, separado de la riqueza en energía o minerales. La geografía pesa en los casos extremos: Mongolia, sin litoral y con dos vecinos, concentra su comercio mucho más que Bolivia, también sin litoral pero con cinco vecinos; Lesoto, rodeado por Sudáfrica, compra casi todo a un solo país.
+
+La distinción entre autosuficiencia e independencia muestra que muchos exportadores de energía dependen de importaciones para el combustible refinado y muchos productores de alimentos dependen de fertilizantes importados. En términos de @hirschman1945, la dependencia se traslada del producto al insumo. El análisis bilateral agrega que ese insumo viene de pocos países: Rusia y China en fertilizantes; Estados Unidos, Rusia y el golfo en energía. Es la estructura de red que describen @farrell2019: pocos nodos de los que dependen muchos y que a su vez no dependen de ninguno.
+
+Desde la minería de datos, el estadístico de Hopkins indica que hay estructura, la silueta indica fronteras difusas y el remuestreo por país indica grupos estables, aunque menos de lo que sugiere el remuestreo por filas. La tipología es útil para describir tendencias y ubicar a cada país frente a sus pares, pero los países de la frontera, como Australia y Bolivia, pueden pasar de un grupo a otro con cambios pequeños en sus exportaciones.
+
+**Limitaciones.** Primero, la silueta indica grupos con fronteras difusas; la tipología describe tendencias y no categorías cerradas. Segundo, desde 2022 los datos de Rusia son espejo: salen de lo que declaran sus socios, que pueden no reportar compras sujetas a sanciones. Tercero, los centros de reexportación como Países Bajos, Bélgica, Singapur o Emiratos inflan sus flujos: un país que compra diésel en Amberes figura como dependiente de Bélgica aunque el crudo venga de otro lugar. Cuarto, el comercio informal y el contrabando no aparecen en BACI, lo que subestima la dependencia en países con fronteras porosas, Bolivia entre ellos. Quinto, la dependencia bilateral se mide en dólares, de modo que un alza de precios del petróleo aumenta el peso de los proveedores de energía sin que cambie la cantidad. Sexto, los países sin balance de la FAO se asignaron con menos variables. Por último, el umbral de flujo chico (1 % y 0,1 %) es una decisión de los autores; con otros umbrales algunos países pequeños cambiarían de cuadrante.
+
+**Extensiones.** Tres líneas quedan abiertas. La primera es medir el contrabando con las discrepancias espejo: la diferencia entre lo que un país declara exportar y lo que su socio declara importar. La segunda es el sector financiero: la disponibilidad de dólares, las reservas internacionales y la deuda externa condicionan la capacidad de importar combustible y alimentos, y podrían explicar por qué países con perfiles parecidos enfrentan escasez distinta. La tercera es tratar la matriz de dependencia como una red y medir la centralidad de cada país con métodos de grafos.
+
+# Conclusiones
+
+Con `r nrow(panel)` observaciones país-año y 21 indicadores se identifican tres tipos de países: exportadores de energía y minerales, exportadores primarios que importan energía e insumos, e industrializados que importan materias primas. Los grupos son estables, aunque sus fronteras son difusas, y la partición se mantiene al cambiar de método, de distancia o al quitar los países pequeños.
+
+Bolivia pertenece al primer grupo, junto a Rusia, Colombia y Brasil, y su par más cercano en otro grupo es Australia. Produce las calorías que consume y más energía de la que usa, pero importa casi todo su diésel y su gasolina: es autosuficiente en energía y dependiente en combustible refinado. Su comercio está diversificado, a diferencia de Mongolia, que depende de China como comprador y de Rusia como proveedor.
+
+La dependencia mundial está concentrada en pocos proveedores: `r DP$n80` países venden el 80 % de lo que importan los demás. Estados Unidos, Rusia, Emiratos Árabes Unidos, India y China son los países de los que más países dependen, y ellos mismos compran a muchos socios. La autosuficiencia en un producto no garantiza la independencia en sus insumos, y la dependencia en esos insumos se concentra en pocos países.
+
+# Contribución de los autores (CRediT) {.unnumbered}
+
+**Anton Edwin Jimenez Akimov:** conceptualización, metodología, software, curación de datos, análisis formal, visualización. **Sebastian Edlin Aguilar Duran:** conceptualización, investigación, redacción del borrador original, validación. **Vladimir Huascar Luna Villca:** redacción (revisión y edición), validación.
+
+# Declaración de uso de inteligencia artificial {.unnumbered}
+
+Se usó un asistente de inteligencia artificial (Claude, de Anthropic) como apoyo para escribir y depurar el código en R y para revisar la redacción.
+
+# Disponibilidad de datos y código {.unnumbered}
+
+El código en R, los datos procesados y el tablero interactivo están en el repositorio público del proyecto, https://github.com/Noxiky/quien-depende-de-quien, y el tablero en https://noxiky.github.io/quien-depende-de-quien/dashboard/. El código descarga las bases originales y reproduce todas las cifras y figuras con `R/run_all.R`.
+
+# Referencias {.unnumbered}
+
+\begingroup\footnotesize
+
+::: {#refs}
+:::
+
+\endgroup
+
+# Anexo: proveedor y comprador principal de los países con más comercio, 2021-23 {.unnumbered}
+
+```{r anexo}
+n_anexo <- 80
+vol <- readRDS(file.path(pd, "baci_sectores_bilateral_iso.rds"))[t %between% c(2021, 2023) & exp != imp]
+vol <- rbind(vol[, .(v = sum(v)), by = .(iso3 = exp)], vol[, .(v = sum(v)), by = .(iso3 = imp)])[, .(v = sum(v)), by = iso3]
+sel <- unique(c(vol[iso3 %in% dep$iso3][order(-v)][1:n_anexo]$iso3, "BOL", "MNG", "RUS"))
+corto <- function(x) sub("^RU$", "Reino Unido", gsub("Emiratos Árabes Unidos", "Emiratos", x))
+tb <- dep[iso3 %in% sel][order(num), .(N = num, País = corto(pais), Tipo = sub("Primarios que importan energía", "Primarios", grupo),
+                        Proveedor = corto(proveedor), `%` = pc(w_prov), Comprador = corto(comprador), `% ` = pc(w_comp),
+                        Saldo = f2(ntb_prov), Dep. = dependen_de_el)]
+knitr::kable(tb, format = "latex", booktabs = TRUE, longtable = TRUE, linesep = "", align = "rlllrlrrr",
+             caption = sprintf("Los %d países con más comercio en los cuatro sectores, más Bolivia y Mongolia. N: número del país en las figuras. Tipo: Energía y minerales; Primarios (que importan energía e insumos); Industrializados (que importan materias primas). Proveedor y Comprador: socio principal y su participación en el valor de alimentos, energía, minería y fertilizantes. Saldo: (X − M)/(X + M) con su proveedor; −1 solo le compra. Dep.: países que le compran al menos el 10 \\%% de sus importaciones. Tabla completa en el tablero.", n_anexo)) |>
+  kableExtra::kable_styling(font_size = 7, latex_options = c("repeat_header"), repeat_header_text = "(continuación)", full_width = FALSE)
+```

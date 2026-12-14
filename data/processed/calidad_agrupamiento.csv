@@ -1,0 +1,11 @@
+indicador,valor
+Silueta promedio (PAM),0.373
+R2 = BSS / TSS,0.546
+Jaccard bootstrap medio,0.95
+Jaccard del grupo menos estable,0.94
+Correlación cofenética (Ward),0.616
+Hopkins por año (mín-máx),0.90-0.97
+Hopkins con datos uniformes (control),0.48
+Jaccard bootstrap por país (100 remuestreos),0.81
+Jaccard por país del grupo menos estable,0.78
+Silueta con un punto por país (2021-23),0.377

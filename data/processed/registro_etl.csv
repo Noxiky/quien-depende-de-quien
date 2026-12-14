@@ -1,0 +1,10 @@
+etapa,base,filas,nota
+0 países,equivalencias,177,"países presentes en BACI, FAO y EIA"
+1 extracción,BACI,131003041,"flujos exportador-importador-producto, 2012-2023"
+2 filtrado,BACI,1968894,pares país-socio por sector y etapa
+1 extracción,FAOSTAT balances,4820497,"filas país-producto-elemento-año, 2010-2023"
+2 filtrado,FAOSTAT balances,30066,país-año-grupo de alimentos
+1 extracción,EIA,105082,series de energía internacional (todas)
+2 filtrado,EIA,16200,"país-año-fuente, producción y consumo"
+3 unión,panel,2066,"país-año presentes en FAO, EIA y BACI"
+4 final,panel,2047,"175 países x 12 años, sin faltantes"

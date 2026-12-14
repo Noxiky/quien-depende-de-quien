@@ -1,0 +1,238 @@
+iso3,baci_code,en_baci,fao_code,m49,nombre_fao,en_fao,en_eia,continente,sin_litoral,area_km2,nombre,region,en_las_tres
+ABW,533,TRUE,,,,FALSE,TRUE,America,0,193,Aruba,Caribbean,FALSE
+AFG,4,TRUE,2,4,Afghanistan,TRUE,TRUE,Asia,1,652225,Afganistán,Southern Asia,TRUE
+AGO,24,TRUE,7,24,Angola,TRUE,TRUE,Africa,0,1246700,Angola,Middle Africa,TRUE
+AIA,660,TRUE,,,,FALSE,FALSE,America,0,102,Anguila,Caribbean,FALSE
+ALB,8,TRUE,3,8,Albania,TRUE,TRUE,Europe,0,28748,Albania,Southern Europe,TRUE
+AND,20,TRUE,,,,FALSE,FALSE,Europe,0,453,Andorra,Southern Europe,FALSE
+ANT,,FALSE,,,,FALSE,FALSE,America,0,960,,,FALSE
+ARE,784,TRUE,225,784,United Arab Emirates,TRUE,TRUE,Asia,0,83657,Emiratos Árabes Unidos,Western Asia,TRUE
+ARG,32,TRUE,9,32,Argentina,TRUE,TRUE,America,0,2766889,Argentina,South America,TRUE
+ARM,51,TRUE,1,51,Armenia,TRUE,TRUE,Asia,1,29800,Armenia,Western Asia,TRUE
+ASM,16,TRUE,,,,FALSE,TRUE,,,,Samoa Americana,Polynesia,FALSE
+ATA,,FALSE,,,,FALSE,TRUE,,,,Antártida,,FALSE
+ATF,260,TRUE,,,,FALSE,FALSE,No,0,7829,Territorios Australes Franceses,,FALSE
+ATG,28,TRUE,8,28,Antigua and Barbuda,TRUE,TRUE,America,0,442,Antigua y Barbuda,Caribbean,TRUE
+AUS,36,TRUE,10,36,Australia,TRUE,TRUE,Pacific,0,7686848,Australia,Australia and New Zealand,TRUE
+AUT,40,TRUE,11,40,Austria,TRUE,TRUE,Europe,1,83858,Austria,Western Europe,TRUE
+AZE,31,TRUE,52,31,Azerbaijan,TRUE,TRUE,Asia,1,86600,Azerbaiyán,Western Asia,TRUE
+BDI,108,TRUE,,,,FALSE,TRUE,Africa,1,27834,Burundi,Eastern Africa,FALSE
+BEL,56,TRUE,255,56,Belgium,TRUE,TRUE,Europe,0,33114,Bélgica,Western Europe,TRUE
+BEN,204,TRUE,,,,FALSE,TRUE,Africa,0,112622,Benín,Western Africa,FALSE
+BES,535,TRUE,,,,FALSE,FALSE,,,,Caribe neerlandés,Caribbean,FALSE
+BFA,854,TRUE,233,854,Burkina Faso,TRUE,TRUE,Africa,1,274200,Burkina Faso,Western Africa,TRUE
+BGD,50,TRUE,16,50,Bangladesh,TRUE,TRUE,Asia,0,143998,Bangladés,Southern Asia,TRUE
+BGR,100,TRUE,27,100,Bulgaria,TRUE,TRUE,Europe,0,110994,Bulgaria,Eastern Europe,TRUE
+BHR,48,TRUE,13,48,Bahrain,TRUE,TRUE,Asia,0,678,Baréin,Western Asia,TRUE
+BHS,44,TRUE,12,44,Bahamas,TRUE,TRUE,America,0,13939,Bahamas,Caribbean,TRUE
+BIH,70,TRUE,80,70,Bosnia and Herzegovina,TRUE,TRUE,Europe,0,51233,Bosnia y Herzegovina,Southern Europe,TRUE
+BLM,652,TRUE,,,,FALSE,FALSE,,,,San Bartolomé,Caribbean,FALSE
+BLR,112,TRUE,57,112,Belarus,TRUE,TRUE,Europe,0,207595,Bielorrusia,Eastern Europe,TRUE
+BLZ,84,TRUE,23,84,Belize,TRUE,TRUE,America,0,22963,Belice,Central America,TRUE
+BMU,60,TRUE,,,,FALSE,TRUE,America,0,53,Bermudas,Northern America,FALSE
+BOL,68,TRUE,19,68,Bolivia (Plurinational State of),TRUE,TRUE,America,1,1098581,Bolivia,South America,TRUE
+BRA,76,TRUE,21,76,Brazil,TRUE,TRUE,America,0,8511920,Brasil,South America,TRUE
+BRB,52,TRUE,14,52,Barbados,TRUE,TRUE,America,0,431,Barbados,Caribbean,TRUE
+BRN,96,TRUE,,,,FALSE,TRUE,Asia,0,5765,Brunéi,South-Eastern Asia,FALSE
+BTN,64,TRUE,18,64,Bhutan,TRUE,TRUE,Asia,1,46620,Bután,Southern Asia,TRUE
+BWA,72,TRUE,20,72,Botswana,TRUE,TRUE,Africa,1,600372,Botsuana,Southern Africa,TRUE
+CAF,140,TRUE,,,,FALSE,TRUE,Africa,1,622984,República Centroafricana,Middle Africa,FALSE
+CAN,124,TRUE,33,124,Canada,TRUE,TRUE,America,0,9976139,Canadá,Northern America,TRUE
+CCK,166,TRUE,,,,FALSE,FALSE,Pacific,0,14,Islas Cocos,,FALSE
+CHE,757,TRUE,211,756,Switzerland,TRUE,TRUE,Europe,1,41288,Suiza,Western Europe,TRUE
+CHL,152,TRUE,40,152,Chile,TRUE,TRUE,America,0,756945,Chile,South America,TRUE
+CHN,156,TRUE,41,156,China; mainland,TRUE,TRUE,Asia,0,9572378,China,Eastern Asia,TRUE
+CIV,384,TRUE,107,384,Côte d'Ivoire,TRUE,TRUE,Africa,0,322463,Côte d’Ivoire,Western Africa,TRUE
+CMR,120,TRUE,32,120,Cameroon,TRUE,TRUE,Africa,0,475442,Camerún,Middle Africa,TRUE
+COD,180,TRUE,250,180,Democratic Republic of the Congo,TRUE,TRUE,Africa,0,2345410,República Democrática del Congo,Middle Africa,TRUE
+COG,178,TRUE,46,178,Congo,TRUE,TRUE,Africa,0,342000,Congo,Middle Africa,TRUE
+COK,184,TRUE,,,,FALSE,TRUE,Pacific,0,240,Islas Cook,Polynesia,FALSE
+COL,170,TRUE,44,170,Colombia,TRUE,TRUE,America,0,1141748,Colombia,South America,TRUE
+COM,174,TRUE,45,174,Comoros,TRUE,TRUE,Africa,0,1862,Comoras,Eastern Africa,TRUE
+CPV,132,TRUE,35,132,Cabo Verde,TRUE,TRUE,Africa,0,4033,Cabo Verde,Western Africa,TRUE
+CRI,188,TRUE,48,188,Costa Rica,TRUE,TRUE,America,0,51076,Costa Rica,Central America,TRUE
+CUB,192,TRUE,49,192,Cuba,TRUE,TRUE,America,0,110861,Cuba,Caribbean,TRUE
+CUW,531,TRUE,,,,FALSE,FALSE,,,,Curazao,Caribbean,FALSE
+CXR,162,TRUE,,,,FALSE,FALSE,Pacific,0,135,Isla de Navidad,,FALSE
+CYM,136,TRUE,,,,FALSE,TRUE,America,0,262,Islas Caimán,Caribbean,FALSE
+CYP,196,TRUE,50,196,Cyprus,TRUE,TRUE,Europe,0,9251,Chipre,Western Asia,TRUE
+CZE,203,TRUE,167,203,Czechia,TRUE,TRUE,Europe,1,78864,Chequia,Eastern Europe,TRUE
+DEU,276,TRUE,79,276,Germany,TRUE,TRUE,Europe,0,357325,Alemania,Western Europe,TRUE
+DJI,262,TRUE,72,262,Djibouti,TRUE,TRUE,Africa,0,23200,Yibuti,Eastern Africa,TRUE
+DMA,212,TRUE,,,,FALSE,TRUE,America,0,751,Dominica,Caribbean,FALSE
+DNK,208,TRUE,54,208,Denmark,TRUE,TRUE,Europe,0,43094,Dinamarca,Northern Europe,TRUE
+DOM,214,TRUE,56,214,Dominican Republic,TRUE,TRUE,America,0,48734,República Dominicana,Caribbean,TRUE
+DZA,12,TRUE,4,12,Algeria,TRUE,TRUE,Africa,0,2381741,Argelia,Northern Africa,TRUE
+ECU,218,TRUE,58,218,Ecuador,TRUE,TRUE,America,0,275716,Ecuador,South America,TRUE
+EGY,818,TRUE,59,818,Egypt,TRUE,TRUE,Africa,0,1001449,Egipto,Northern Africa,TRUE
+ERI,232,TRUE,,,,FALSE,TRUE,Africa,0,121320,Eritrea,Eastern Africa,FALSE
+ESH,,FALSE,,,,FALSE,TRUE,Africa,0,266000,Sáhara Occidental,Northern Africa,FALSE
+ESP,724,TRUE,203,724,Spain,TRUE,TRUE,Europe,0,505954,España,Southern Europe,TRUE
+EST,233,TRUE,63,233,Estonia,TRUE,TRUE,Europe,0,45227,Estonia,Northern Europe,TRUE
+ETH,231,TRUE,238,231,Ethiopia,TRUE,TRUE,Africa,1,1127127,Etiopía,Eastern Africa,TRUE
+FIN,246,TRUE,67,246,Finland,TRUE,TRUE,Europe,0,336593,Finlandia,Northern Europe,TRUE
+FJI,242,TRUE,66,242,Fiji,TRUE,TRUE,Pacific,0,18333,Fiyi,Melanesia,TRUE
+FLK,238,TRUE,,,,FALSE,TRUE,America,0,12173,Islas Malvinas,South America,FALSE
+FRA,251,TRUE,68,250,France,TRUE,TRUE,Europe,0,547026,Francia,Western Europe,TRUE
+FRO,,FALSE,,,,FALSE,TRUE,Europe,0,1399,Islas Feroe,Northern Europe,FALSE
+FSM,583,TRUE,145,583,Micronesia (Federated States of),TRUE,TRUE,Pacific,0,707,Micronesia,Micronesia,TRUE
+GAB,266,TRUE,74,266,Gabon,TRUE,TRUE,Africa,0,267667,Gabón,Middle Africa,TRUE
+GBR,826,TRUE,229,826,United Kingdom of Great Britain and Northern Ireland,TRUE,TRUE,Europe,0,244110,RU,Northern Europe,TRUE
+GEO,268,TRUE,73,268,Georgia,TRUE,TRUE,Asia,0,69700,Georgia,Western Asia,TRUE
+GHA,288,TRUE,81,288,Ghana,TRUE,TRUE,Africa,0,238538,Ghana,Western Africa,TRUE
+GIB,292,TRUE,,,,FALSE,TRUE,Europe,0,7,Gibraltar,Southern Europe,FALSE
+GIN,324,TRUE,90,324,Guinea,TRUE,TRUE,Africa,0,245857,Guinea,Western Africa,TRUE
+GLP,,FALSE,,,,FALSE,TRUE,America,0,1780,Guadalupe,Caribbean,FALSE
+GMB,270,TRUE,75,270,Gambia,TRUE,TRUE,Africa,0,11295,Gambia,Western Africa,TRUE
+GNB,624,TRUE,175,624,Guinea-Bissau,TRUE,TRUE,Africa,0,36125,Guinea-Bisáu,Western Africa,TRUE
+GNQ,226,TRUE,,,,FALSE,TRUE,Africa,0,28051,Guinea Ecuatorial,Middle Africa,FALSE
+GRC,300,TRUE,84,300,Greece,TRUE,TRUE,Europe,0,131621,Grecia,Southern Europe,TRUE
+GRD,308,TRUE,86,308,Grenada,TRUE,TRUE,America,0,345,Granada,Caribbean,TRUE
+GRL,304,TRUE,,,,FALSE,TRUE,America,0,2166086,Groenlandia,Northern America,FALSE
+GTM,320,TRUE,89,320,Guatemala,TRUE,TRUE,America,0,108889,Guatemala,Central America,TRUE
+GUF,,FALSE,,,,FALSE,TRUE,America,0,91000,Guayana Francesa,South America,FALSE
+GUM,316,TRUE,,,,FALSE,TRUE,,,,Guam,Micronesia,FALSE
+GUY,328,TRUE,91,328,Guyana,TRUE,TRUE,America,0,214970,Guyana,South America,TRUE
+HKG,344,TRUE,96,344,China; Hong Kong SAR,TRUE,TRUE,Asia,0,1092,Hong Kong,Eastern Asia,TRUE
+HND,340,TRUE,95,340,Honduras,TRUE,TRUE,America,0,112088,Honduras,Central America,TRUE
+HRV,191,TRUE,98,191,Croatia,TRUE,TRUE,Europe,0,56538,Croacia,Southern Europe,TRUE
+HTI,332,TRUE,93,332,Haiti,TRUE,TRUE,America,0,27750,Haití,Caribbean,TRUE
+HUN,348,TRUE,97,348,Hungary,TRUE,TRUE,Europe,1,93032,Hungría,Eastern Europe,TRUE
+IDN,360,TRUE,101,360,Indonesia,TRUE,TRUE,Asia,0,1933658,Indonesia,South-Eastern Asia,TRUE
+IND,699,TRUE,100,356,India,TRUE,TRUE,Asia,0,3287590,India,Southern Asia,TRUE
+IOT,86,TRUE,,,,FALSE,FALSE,,,,Territorio Británico del Océano Índico,,FALSE
+IRL,372,TRUE,104,372,Ireland,TRUE,TRUE,Europe,0,70285,Irlanda,Northern Europe,TRUE
+IRN,364,TRUE,102,364,Iran (Islamic Republic of),TRUE,TRUE,Asia,0,1648100,Irán,Southern Asia,TRUE
+IRQ,368,TRUE,103,368,Iraq,TRUE,TRUE,Asia,0,437072,Irak,Western Asia,TRUE
+ISL,352,TRUE,99,352,Iceland,TRUE,TRUE,Europe,0,102819,Islandia,Northern Europe,TRUE
+ISR,376,TRUE,105,376,Israel,TRUE,TRUE,Asia,0,21621,Israel,Western Asia,TRUE
+ITA,380,TRUE,106,380,Italy,TRUE,TRUE,Europe,0,301323,Italia,Southern Europe,TRUE
+JAM,388,TRUE,109,388,Jamaica,TRUE,TRUE,America,0,10991,Jamaica,Caribbean,TRUE
+JOR,400,TRUE,112,400,Jordan,TRUE,TRUE,Asia,0,91862,Jordania,Western Asia,TRUE
+JPN,392,TRUE,,,,FALSE,TRUE,Asia,0,377801,Japón,Eastern Asia,FALSE
+KAZ,398,TRUE,108,398,Kazakhstan,TRUE,TRUE,Asia,1,2717300,Kazajistán,Central Asia,TRUE
+KEN,404,TRUE,114,404,Kenya,TRUE,TRUE,Africa,0,582646,Kenia,Eastern Africa,TRUE
+KGZ,417,TRUE,113,417,Kyrgyzstan,TRUE,TRUE,Asia,1,198500,Kirguistán,Central Asia,TRUE
+KHM,116,TRUE,115,116,Cambodia,TRUE,TRUE,Asia,0,181035,Camboya,South-Eastern Asia,TRUE
+KIR,296,TRUE,83,296,Kiribati,TRUE,TRUE,Pacific,0,717,Kiribati,Micronesia,TRUE
+KNA,659,TRUE,188,659,Saint Kitts and Nevis,TRUE,TRUE,America,0,269,San Cristóbal y Nieves,Caribbean,TRUE
+KOR,410,TRUE,117,410,Republic of Korea,TRUE,TRUE,Asia,0,99484,Corea del Sur,Eastern Asia,TRUE
+KWT,414,TRUE,118,414,Kuwait,TRUE,TRUE,Asia,0,17818,Kuwait,Western Asia,TRUE
+LAO,418,TRUE,120,418,Lao People's Democratic Republic,TRUE,TRUE,Asia,1,236800,Laos,South-Eastern Asia,TRUE
+LBN,422,TRUE,121,422,Lebanon,TRUE,TRUE,Asia,0,10452,Líbano,Western Asia,TRUE
+LBR,430,TRUE,123,430,Liberia,TRUE,TRUE,Africa,0,111369,Liberia,Western Africa,TRUE
+LBY,434,TRUE,124,434,Libya,TRUE,TRUE,Africa,0,1759540,Libia,Northern Africa,TRUE
+LCA,662,TRUE,189,662,Saint Lucia,TRUE,TRUE,America,0,617,Santa Lucía,Caribbean,TRUE
+LKA,144,TRUE,38,144,Sri Lanka,TRUE,TRUE,Asia,0,65610,Sri Lanka,Southern Asia,TRUE
+LSO,426,TRUE,122,426,Lesotho,TRUE,TRUE,Africa,1,30355,Lesoto,Southern Africa,TRUE
+LTU,440,TRUE,126,440,Lithuania,TRUE,TRUE,Europe,0,65300,Lituania,Northern Europe,TRUE
+LUX,442,TRUE,256,442,Luxembourg,TRUE,TRUE,Europe,1,2586,Luxemburgo,Western Europe,TRUE
+LVA,428,TRUE,119,428,Latvia,TRUE,TRUE,Europe,0,64589,Letonia,Northern Europe,TRUE
+MAC,446,TRUE,128,446,China; Macao SAR,TRUE,TRUE,Asia,0,25,Macao,Eastern Asia,TRUE
+MAR,504,TRUE,143,504,Morocco,TRUE,TRUE,Africa,0,710850,Marruecos,Northern Africa,TRUE
+MDA,498,TRUE,146,498,Republic of Moldova,TRUE,TRUE,Europe,0,33700,Moldavia,Eastern Europe,TRUE
+MDG,450,TRUE,129,450,Madagascar,TRUE,TRUE,Africa,0,587041,Madagascar,Eastern Africa,TRUE
+MDV,462,TRUE,132,462,Maldives,TRUE,TRUE,Asia,0,298,Maldivas,Southern Asia,TRUE
+MEX,484,TRUE,138,484,Mexico,TRUE,TRUE,America,0,1967210,México,Central America,TRUE
+MHL,584,TRUE,127,584,Marshall Islands,TRUE,FALSE,Pacific,0,181,Islas Marshall,Micronesia,FALSE
+MKD,807,TRUE,154,807,North Macedonia,TRUE,TRUE,Europe,1,25713,Macedonia del Norte,Southern Europe,TRUE
+MLI,466,TRUE,,,,FALSE,TRUE,Africa,1,1240142,Mali,Western Africa,FALSE
+MLT,470,TRUE,134,470,Malta,TRUE,TRUE,Europe,0,316,Malta,Southern Europe,TRUE
+MMR,104,TRUE,28,104,Myanmar,TRUE,TRUE,Asia,0,678500,Myanmar (Birmania),South-Eastern Asia,TRUE
+MNE,499,TRUE,273,499,Montenegro,TRUE,TRUE,,,,Montenegro,Southern Europe,TRUE
+MNG,496,TRUE,141,496,Mongolia,TRUE,TRUE,Asia,1,1565500,Mongolia,Eastern Asia,TRUE
+MNP,580,TRUE,,,,FALSE,TRUE,Pacific,0,477,Islas Marianas del Norte,Micronesia,FALSE
+MOZ,508,TRUE,144,508,Mozambique,TRUE,TRUE,Africa,0,801590,Mozambique,Eastern Africa,TRUE
+MRT,478,TRUE,136,478,Mauritania,TRUE,TRUE,Africa,0,1030700,Mauritania,Western Africa,TRUE
+MSR,500,TRUE,,,,FALSE,TRUE,America,0,102,Montserrat,Caribbean,FALSE
+MTQ,,FALSE,,,,FALSE,TRUE,America,0,1100,Martinica,Caribbean,FALSE
+MUS,480,TRUE,137,480,Mauritius,TRUE,TRUE,Africa,0,2045,Mauricio,Eastern Africa,TRUE
+MWI,454,TRUE,130,454,Malawi,TRUE,TRUE,Africa,1,118484,Malaui,Eastern Africa,TRUE
+MYS,458,TRUE,131,458,Malaysia,TRUE,TRUE,Asia,0,329758,Malasia,South-Eastern Asia,TRUE
+MYT,175,TRUE,,,,FALSE,FALSE,,,,Mayotte,Eastern Africa,FALSE
+NAM,516,TRUE,147,516,Namibia,TRUE,TRUE,Africa,0,825518,Namibia,Southern Africa,TRUE
+NCL,540,TRUE,153,540,New Caledonia,TRUE,TRUE,Pacific,0,19060,Nueva Caledonia,Melanesia,TRUE
+NER,562,TRUE,158,562,Niger,TRUE,TRUE,Africa,1,1267000,Níger,Western Africa,TRUE
+NFK,574,TRUE,,,,FALSE,FALSE,Pacific,0,35,Isla Norfolk,Australia and New Zealand,FALSE
+NGA,566,TRUE,159,566,Nigeria,TRUE,TRUE,Africa,0,923768,Nigeria,Western Africa,TRUE
+NIC,558,TRUE,157,558,Nicaragua,TRUE,TRUE,America,0,130670,Nicaragua,Central America,TRUE
+NIU,570,TRUE,,,,FALSE,TRUE,Pacific,0,260,Niue,Polynesia,FALSE
+NLD,528,TRUE,150,528,Netherlands (Kingdom of the),TRUE,TRUE,Europe,0,41863,Países Bajos,Western Europe,TRUE
+NOR,579,TRUE,162,578,Norway,TRUE,TRUE,Europe,0,323752,Noruega,Northern Europe,TRUE
+NPL,524,TRUE,149,524,Nepal,TRUE,TRUE,Asia,1,147181,Nepal,Southern Asia,TRUE
+NRU,520,TRUE,148,520,Nauru,TRUE,TRUE,Pacific,0,21,Nauru,Micronesia,TRUE
+NZL,554,TRUE,156,554,New Zealand,TRUE,TRUE,Pacific,0,268676,Nueva Zelanda,Australia and New Zealand,TRUE
+OMN,512,TRUE,221,512,Oman,TRUE,TRUE,Asia,0,212379,Omán,Western Asia,TRUE
+PAK,586,TRUE,165,586,Pakistan,TRUE,TRUE,Asia,0,882872,Pakistán,Southern Asia,TRUE
+PAN,591,TRUE,166,591,Panama,TRUE,TRUE,America,0,75648,Panamá,Central America,TRUE
+PCN,612,TRUE,,,,FALSE,FALSE,Pacific,0,47,Islas Pitcairn,Polynesia,FALSE
+PER,604,TRUE,170,604,Peru,TRUE,TRUE,America,0,1285216,Perú,South America,TRUE
+PHL,608,TRUE,171,608,Philippines,TRUE,TRUE,Asia,0,3e+05,Filipinas,South-Eastern Asia,TRUE
+PLW,585,TRUE,,,,FALSE,FALSE,Pacific,0,487,Palaos,Micronesia,FALSE
+PNG,598,TRUE,168,598,Papua New Guinea,TRUE,TRUE,Pacific,0,462840,Papúa Nueva Guinea,Melanesia,TRUE
+POL,616,TRUE,173,616,Poland,TRUE,TRUE,Europe,0,312685,Polonia,Eastern Europe,TRUE
+PRI,,FALSE,,,,FALSE,TRUE,America,0,9104,Puerto Rico,Caribbean,FALSE
+PRK,408,TRUE,116,408,Democratic People's Republic of Korea,TRUE,TRUE,Asia,0,120538,Corea del Norte,Eastern Asia,TRUE
+PRT,620,TRUE,174,620,Portugal,TRUE,TRUE,Europe,0,92389,Portugal,Southern Europe,TRUE
+PRY,600,TRUE,169,600,Paraguay,TRUE,TRUE,America,1,406752,Paraguay,South America,TRUE
+PSE,275,TRUE,,,,FALSE,TRUE,Asia,0,6256,Palestina,Western Asia,FALSE
+PYF,258,TRUE,70,258,French Polynesia,TRUE,TRUE,Pacific,0,4167,Polinesia Francesa,Polynesia,TRUE
+QAT,634,TRUE,179,634,Qatar,TRUE,TRUE,Asia,0,11437,Catar,Western Asia,TRUE
+REU,,FALSE,,,,FALSE,TRUE,Africa,0,2517,Reunión,Eastern Africa,FALSE
+ROU,642,TRUE,183,642,Romania,TRUE,TRUE,Europe,0,238391,Rumanía,Eastern Europe,TRUE
+RUS,643,TRUE,185,643,Russian Federation,TRUE,TRUE,Asia,0,17075400,Rusia,Eastern Europe,TRUE
+RWA,646,TRUE,184,646,Rwanda,TRUE,TRUE,Africa,1,26338,Ruanda,Eastern Africa,TRUE
+SAU,682,TRUE,194,682,Saudi Arabia,TRUE,TRUE,Asia,0,2153168,Arabia Saudí,Western Asia,TRUE
+SDN,729,TRUE,,,,FALSE,TRUE,Africa,0,2505813,Sudán,Northern Africa,FALSE
+SEN,686,TRUE,195,686,Senegal,TRUE,TRUE,Africa,0,196722,Senegal,Western Africa,TRUE
+SGP,702,TRUE,,,,FALSE,TRUE,Asia,0,646,Singapur,South-Eastern Asia,FALSE
+SHN,654,TRUE,,,,FALSE,TRUE,Africa,0,410,Santa Elena,Western Africa,FALSE
+SLB,90,TRUE,25,90,Solomon Islands,TRUE,TRUE,Pacific,0,29785,Islas Salomón,Melanesia,TRUE
+SLE,694,TRUE,197,694,Sierra Leone,TRUE,TRUE,Africa,0,73326,Sierra Leona,Western Africa,TRUE
+SLV,222,TRUE,60,222,El Salvador,TRUE,TRUE,America,0,21041,El Salvador,Central America,TRUE
+SMR,674,TRUE,,,,FALSE,FALSE,Europe,0,61,San Marino,Southern Europe,FALSE
+SOM,706,TRUE,,,,FALSE,TRUE,Africa,0,637657,Somalia,Eastern Africa,FALSE
+SPM,666,TRUE,,,,FALSE,TRUE,America,0,242,San Pedro y Miquelón,Northern America,FALSE
+SRB,688,TRUE,272,688,Serbia,TRUE,TRUE,Europe,0,102173,Serbia,Southern Europe,TRUE
+SSD,728,TRUE,,,,FALSE,TRUE,,,,Sudán del Sur,Northern Africa,FALSE
+STP,678,TRUE,193,678,Sao Tome and Principe,TRUE,TRUE,Africa,0,964,Santo Tomé y Príncipe,Middle Africa,TRUE
+SUR,740,TRUE,207,740,Suriname,TRUE,TRUE,America,0,163820,Surinam,South America,TRUE
+SVK,703,TRUE,199,703,Slovakia,TRUE,TRUE,Europe,1,49036,Eslovaquia,Eastern Europe,TRUE
+SVN,705,TRUE,198,705,Slovenia,TRUE,TRUE,Europe,0,20256,Eslovenia,Southern Europe,TRUE
+SWE,752,TRUE,210,752,Sweden,TRUE,TRUE,Europe,0,449964,Suecia,Northern Europe,TRUE
+SWZ,748,TRUE,209,748,Eswatini,TRUE,TRUE,Africa,1,17364,Esuatini,Southern Africa,TRUE
+SXM,534,TRUE,,,,FALSE,FALSE,,,,Sint Maarten,Caribbean,FALSE
+SYC,690,TRUE,196,690,Seychelles,TRUE,TRUE,Africa,0,455,Seychelles,Eastern Africa,TRUE
+SYR,760,TRUE,212,760,Syrian Arab Republic,TRUE,TRUE,Asia,0,184004,Siria,Western Asia,TRUE
+TCA,796,TRUE,,,,FALSE,TRUE,America,0,430,Islas Turcas y Caicos,Caribbean,FALSE
+TCD,148,TRUE,,,,FALSE,TRUE,Africa,1,1284005,Chad,Middle Africa,FALSE
+TGO,768,TRUE,,,,FALSE,TRUE,Africa,0,56785,Togo,Western Africa,FALSE
+THA,764,TRUE,216,764,Thailand,TRUE,TRUE,Asia,0,513115,Tailandia,South-Eastern Asia,TRUE
+TJK,762,TRUE,208,762,Tajikistan,TRUE,TRUE,Asia,1,143095,Tayikistán,Central Asia,TRUE
+TKL,772,TRUE,,,,FALSE,FALSE,Pacific,0,10,Tokelau,Polynesia,FALSE
+TKM,795,TRUE,213,795,Turkmenistan,TRUE,TRUE,Asia,1,488100,Turkmenistán,Central Asia,TRUE
+TLS,626,TRUE,176,626,Timor-Leste,TRUE,TRUE,Asia,0,14874,Timor-Leste,South-Eastern Asia,TRUE
+TON,776,TRUE,219,776,Tonga,TRUE,TRUE,Pacific,0,748,Tonga,Polynesia,TRUE
+TTO,780,TRUE,220,780,Trinidad and Tobago,TRUE,TRUE,America,0,5130,Trinidad y Tobago,Caribbean,TRUE
+TUN,788,TRUE,222,788,Tunisia,TRUE,TRUE,Africa,0,164150,Túnez,Northern Africa,TRUE
+TUR,792,TRUE,223,792,Türkiye,TRUE,TRUE,Europe,0,780576,Turquía,Western Asia,TRUE
+TUV,798,TRUE,227,798,Tuvalu,TRUE,TRUE,Pacific,0,26,Tuvalu,Polynesia,TRUE
+TWN,490,TRUE,214,158,China; Taiwan Province of,TRUE,TRUE,Asia,0,35875,Taiwán,Eastern Asia,TRUE
+TZA,834,TRUE,215,834,United Republic of Tanzania,TRUE,TRUE,Africa,0,945090,Tanzania,Eastern Africa,TRUE
+UGA,800,TRUE,226,800,Uganda,TRUE,TRUE,Africa,1,241038,Uganda,Eastern Africa,TRUE
+UKR,804,TRUE,230,804,Ukraine,TRUE,TRUE,Europe,0,603677,Ucrania,Eastern Europe,TRUE
+URY,858,TRUE,234,858,Uruguay,TRUE,TRUE,America,0,176215,Uruguay,South America,TRUE
+USA,842,TRUE,231,840,United States of America,TRUE,TRUE,America,0,9529106,EE. UU.,Northern America,TRUE
+UZB,860,TRUE,235,860,Uzbekistan,TRUE,TRUE,Asia,1,447400,Uzbekistán,Central Asia,TRUE
+VCT,670,TRUE,191,670,Saint Vincent and the Grenadines,TRUE,TRUE,America,0,389,San Vicente y las Granadinas,Caribbean,TRUE
+VEN,862,TRUE,236,862,Venezuela (Bolivarian Republic of),TRUE,TRUE,America,0,911930,Venezuela,South America,TRUE
+VGB,92,TRUE,,,,FALSE,TRUE,America,0,153,Islas Vírgenes Británicas,Caribbean,FALSE
+VIR,,FALSE,,,,FALSE,TRUE,,,,Islas Vírgenes de EE. UU.,Caribbean,FALSE
+VNM,704,TRUE,237,704,Viet Nam,TRUE,TRUE,Asia,0,331114,Vietnam,South-Eastern Asia,TRUE
+VUT,548,TRUE,155,548,Vanuatu,TRUE,TRUE,Pacific,0,14763,Vanuatu,Melanesia,TRUE
+WLF,876,TRUE,,,,FALSE,FALSE,Pacific,0,274,Wallis y Futuna,Polynesia,FALSE
+WSM,882,TRUE,244,882,Samoa,TRUE,TRUE,Pacific,0,2842,Samoa,Polynesia,TRUE
+YEM,887,TRUE,249,887,Yemen,TRUE,TRUE,Asia,0,547244,Yemen,Western Asia,TRUE
+ZAF,710,TRUE,202,710,South Africa,TRUE,TRUE,Africa,0,1219912,Sudáfrica,Southern Africa,TRUE
+ZMB,894,TRUE,251,894,Zambia,TRUE,TRUE,Africa,1,752614,Zambia,Eastern Africa,TRUE
+ZWE,716,TRUE,181,716,Zimbabwe,TRUE,TRUE,Africa,1,390759,Zimbabue,Eastern Africa,TRUE

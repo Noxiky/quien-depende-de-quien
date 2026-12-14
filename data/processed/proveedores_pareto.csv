@@ -1,0 +1,227 @@
+rango,iso3,pais,grupo,participacion,acumulado,dependen_10,dependen_25,principal_de
+1,USA,EE. UU.,Industrializados que importan materias primas,0.0831,0.0831,43,25,28
+2,RUS,Rusia,Exportadores de energía y minerales,0.062,0.1451,30,9,20
+3,AUS,Australia,Exportadores primarios que importan energía e insumos,0.0437,0.1889,11,1,3
+4,CAN,Canadá,Exportadores de energía y minerales,0.0427,0.2316,1,1,1
+5,CHN,China,Industrializados que importan materias primas,0.0401,0.2717,20,2,5
+6,SAU,Arabia Saudí,Exportadores de energía y minerales,0.0372,0.3089,5,0,3
+7,BRA,Brasil,Exportadores de energía y minerales,0.0332,0.3421,14,2,5
+8,ARE,Emiratos Árabes Unidos,Exportadores de energía y minerales,0.0321,0.3742,27,5,18
+9,NOR,Noruega,Exportadores de energía y minerales,0.0281,0.4023,7,1,5
+10,NLD,Países Bajos,Industrializados que importan materias primas,0.0268,0.429,8,1,2
+11,DEU,Alemania,Industrializados que importan materias primas,0.026,0.455,7,1,4
+12,IDN,Indonesia,Exportadores primarios que importan energía e insumos,0.0223,0.4773,2,0,0
+13,IND,India,Industrializados que importan materias primas,0.0215,0.4988,23,3,8
+14,BEL,Bélgica,Industrializados que importan materias primas,0.0203,0.5191,4,1,4
+15,CHE,Suiza,Industrializados que importan materias primas,0.0189,0.538,1,0,0
+16,GBR,RU,Industrializados que importan materias primas,0.0188,0.5568,3,2,2
+17,IRQ,Irak,Exportadores de energía y minerales,0.0175,0.5743,2,0,1
+18,MYS,Malasia,Industrializados que importan materias primas,0.016,0.5903,8,0,1
+19,FRA,Francia,Industrializados que importan materias primas,0.0157,0.606,4,0,1
+20,QAT,Catar,Exportadores de energía y minerales,0.015,0.621,2,0,0
+21,ITA,Italia,Industrializados que importan materias primas,0.0149,0.6359,8,0,4
+22,MEX,México,Exportadores primarios que importan energía e insumos,0.0149,0.6509,1,0,0
+23,KOR,Corea del Sur,Industrializados que importan materias primas,0.0149,0.6658,5,1,5
+24,ESP,España,Industrializados que importan materias primas,0.0148,0.6805,3,1,2
+25,ZAF,Sudáfrica,Industrializados que importan materias primas,0.0135,0.6941,8,5,7
+26,JPN,Japón,,0.0134,0.7074,0,0,0
+27,SGP,Singapur,,0.0125,0.72,16,9,11
+28,CHL,Chile,Exportadores primarios que importan energía e insumos,0.0117,0.7317,1,0,1
+29,KAZ,Kazajistán,Exportadores de energía y minerales,0.0111,0.7428,6,2,3
+30,KWT,Kuwait,Exportadores de energía y minerales,0.0109,0.7537,2,0,0
+31,TUR,Turquía,Industrializados que importan materias primas,0.0106,0.7643,8,1,4
+32,OMN,Omán,Exportadores de energía y minerales,0.0099,0.7742,3,2,2
+33,NGA,Nigeria,Exportadores de energía y minerales,0.0093,0.7835,3,1,1
+34,POL,Polonia,Industrializados que importan materias primas,0.0092,0.7927,1,0,0
+35,DZA,Argelia,Exportadores de energía y minerales,0.0078,0.8005,1,0,1
+36,PER,Perú,Exportadores primarios que importan energía e insumos,0.0077,0.8082,0,0,0
+37,THA,Tailandia,Industrializados que importan materias primas,0.0073,0.8155,4,1,1
+38,ARG,Argentina,Exportadores de energía y minerales,0.0069,0.8224,3,0,0
+39,SWE,Suecia,Industrializados que importan materias primas,0.006,0.8284,2,0,1
+40,AGO,Angola,Exportadores de energía y minerales,0.0059,0.8343,1,1,1
+41,UKR,Ucrania,Industrializados que importan materias primas,0.0058,0.8401,1,0,0
+42,COL,Colombia,Exportadores de energía y minerales,0.0057,0.8458,1,1,0
+43,LBY,Libia,Exportadores de energía y minerales,0.0057,0.8515,0,0,0
+44,VNM,Vietnam,Industrializados que importan materias primas,0.0056,0.8571,1,0,0
+45,AZE,Azerbaiyán,Exportadores de energía y minerales,0.005,0.862,1,0,0
+46,HKG,Hong Kong,Industrializados que importan materias primas,0.0047,0.8668,1,1,1
+47,TWN,Taiwán,Industrializados que importan materias primas,0.0047,0.8715,2,0,1
+48,AUT,Austria,Industrializados que importan materias primas,0.0046,0.8761,1,0,0
+49,EGY,Egipto,Industrializados que importan materias primas,0.0045,0.8806,1,0,0
+50,IRN,Irán,Exportadores de energía y minerales,0.0044,0.885,4,1,1
+51,ECU,Ecuador,Exportadores de energía y minerales,0.0043,0.8893,1,1,1
+52,GRC,Grecia,Industrializados que importan materias primas,0.004,0.8933,5,1,4
+53,NZL,Nueva Zelanda,Exportadores primarios que importan energía e insumos,0.004,0.8973,4,0,0
+54,DNK,Dinamarca,Industrializados que importan materias primas,0.0035,0.9008,0,0,0
+55,GHA,Ghana,Exportadores de energía y minerales,0.0034,0.9042,0,0,0
+56,FIN,Finlandia,Industrializados que importan materias primas,0.0034,0.9076,0,0,0
+57,COD,República Democrática del Congo,Exportadores primarios que importan energía e insumos,0.0034,0.911,2,0,0
+58,ROU,Rumanía,Industrializados que importan materias primas,0.003,0.914,1,1,1
+59,HUN,Hungría,Industrializados que importan materias primas,0.003,0.9169,0,0,0
+60,CZE,Chequia,Industrializados que importan materias primas,0.0028,0.9198,1,0,0
+61,BGR,Bulgaria,Industrializados que importan materias primas,0.0027,0.9224,0,0,0
+62,BHR,Baréin,Exportadores de energía y minerales,0.0025,0.925,0,0,0
+63,MAR,Marruecos,Industrializados que importan materias primas,0.0025,0.9275,1,0,0
+64,PHL,Filipinas,Exportadores primarios que importan energía e insumos,0.0023,0.9297,0,0,0
+65,LTU,Lituania,Industrializados que importan materias primas,0.0021,0.9318,2,1,1
+66,GIN,Guinea,Exportadores primarios que importan energía e insumos,0.0021,0.9339,0,0,0
+67,SVK,Eslovaquia,Industrializados que importan materias primas,0.002,0.9359,0,0,0
+68,IRL,Irlanda,Industrializados que importan materias primas,0.002,0.9379,0,0,0
+69,PRT,Portugal,Industrializados que importan materias primas,0.0019,0.9398,3,1,2
+70,TKM,Turkmenistán,Exportadores de energía y minerales,0.0019,0.9417,1,0,0
+71,MNG,Mongolia,Exportadores primarios que importan energía e insumos,0.0019,0.9437,0,0,0
+72,COG,Congo,Exportadores de energía y minerales,0.0019,0.9455,0,0,0
+73,UZB,Uzbekistán,Industrializados que importan materias primas,0.0019,0.9474,1,0,0
+74,GUY,Guyana,Exportadores primarios que importan energía e insumos,0.0019,0.9492,1,0,0
+75,ZMB,Zambia,Exportadores primarios que importan energía e insumos,0.0018,0.951,0,0,0
+76,ISR,Israel,Industrializados que importan materias primas,0.0016,0.9526,1,0,0
+77,BOL,Bolivia,Exportadores de energía y minerales,0.0015,0.9542,0,0,0
+78,PAK,Pakistán,Exportadores primarios que importan energía e insumos,0.0015,0.9556,2,0,0
+79,MLI,Mali,,0.0014,0.9571,0,0,0
+80,MOZ,Mozambique,Exportadores primarios que importan energía e insumos,0.0014,0.9585,0,0,0
+81,MMR,Myanmar (Birmania),Exportadores primarios que importan energía e insumos,0.0014,0.9599,0,0,0
+82,PNG,Papúa Nueva Guinea,Exportadores de energía y minerales,0.0013,0.9612,0,0,0
+83,TTO,Trinidad y Tobago,Exportadores de energía y minerales,0.0013,0.9626,4,2,2
+84,TZA,Tanzania,Exportadores primarios que importan energía e insumos,0.0013,0.9639,2,0,1
+85,BLR,Bielorrusia,Industrializados que importan materias primas,0.0013,0.9651,0,0,0
+86,BFA,Burkina Faso,Exportadores primarios que importan energía e insumos,0.0012,0.9664,0,0,0
+87,SVN,Eslovenia,Industrializados que importan materias primas,0.0012,0.9675,1,0,0
+88,SRB,Serbia,Industrializados que importan materias primas,0.0012,0.9687,2,0,0
+89,PRY,Paraguay,Exportadores primarios que importan energía e insumos,0.0011,0.9698,1,0,0
+90,CIV,Côte d’Ivoire,Exportadores de energía y minerales,0.0011,0.9709,3,0,2
+91,BRN,Brunéi,,9e-04,0.9718,0,0,0
+92,ISL,Islandia,Industrializados que importan materias primas,9e-04,0.9727,0,0,0
+93,GAB,Gabón,Exportadores de energía y minerales,9e-04,0.9736,0,0,0
+94,URY,Uruguay,Industrializados que importan materias primas,9e-04,0.9745,0,0,0
+95,GTM,Guatemala,Exportadores primarios que importan energía e insumos,9e-04,0.9754,1,0,0
+96,GNQ,Guinea Ecuatorial,,9e-04,0.9762,0,0,0
+97,CRI,Costa Rica,Exportadores primarios que importan energía e insumos,8e-04,0.977,0,0,0
+98,ZWE,Zimbabue,Exportadores primarios que importan energía e insumos,8e-04,0.9778,0,0,0
+99,LVA,Letonia,Industrializados que importan materias primas,8e-04,0.9786,0,0,0
+100,LUX,Luxemburgo,Industrializados que importan materias primas,8e-04,0.9794,0,0,0
+101,JOR,Jordania,Industrializados que importan materias primas,8e-04,0.9801,0,0,0
+102,HRV,Croacia,Industrializados que importan materias primas,8e-04,0.9809,2,0,0
+103,TUN,Túnez,Industrializados que importan materias primas,7e-04,0.9816,0,0,0
+104,KHM,Camboya,Exportadores primarios que importan energía e insumos,7e-04,0.9823,0,0,0
+105,MRT,Mauritania,Exportadores primarios que importan energía e insumos,7e-04,0.9829,0,0,0
+106,CMR,Camerún,Exportadores de energía y minerales,7e-04,0.9836,0,0,0
+107,SDN,Sudán,,7e-04,0.9843,0,0,0
+108,LAO,Laos,Exportadores primarios que importan energía e insumos,7e-04,0.985,0,0,0
+109,DOM,República Dominicana,Exportadores primarios que importan energía e insumos,7e-04,0.9856,0,0,0
+110,TCD,Chad,,6e-04,0.9863,0,0,0
+111,PAN,Panamá,Exportadores primarios que importan energía e insumos,6e-04,0.9869,0,0,0
+112,TGO,Togo,,6e-04,0.9875,1,0,0
+113,EST,Estonia,Industrializados que importan materias primas,6e-04,0.9881,0,0,0
+114,VEN,Venezuela,Exportadores de energía y minerales,6e-04,0.9888,0,0,0
+115,UGA,Uganda,Exportadores primarios que importan energía e insumos,5e-04,0.9893,0,0,0
+116,NIC,Nicaragua,Exportadores primarios que importan energía e insumos,5e-04,0.9898,0,0,0
+117,ARM,Armenia,Exportadores primarios que importan energía e insumos,5e-04,0.9903,0,0,0
+118,NAM,Namibia,Exportadores primarios que importan energía e insumos,5e-04,0.9908,1,0,0
+119,SEN,Senegal,Industrializados que importan materias primas,4e-04,0.9912,1,1,0
+120,GEO,Georgia,Exportadores primarios que importan energía e insumos,4e-04,0.9916,0,0,0
+121,NER,Níger,Exportadores primarios que importan energía e insumos,4e-04,0.992,0,0,0
+122,HND,Honduras,Exportadores primarios que importan energía e insumos,4e-04,0.9924,0,0,0
+123,SUR,Surinam,Exportadores primarios que importan energía e insumos,4e-04,0.9927,0,0,0
+124,KGZ,Kirguistán,Exportadores primarios que importan energía e insumos,3e-04,0.9931,0,0,0
+125,KEN,Kenia,Exportadores primarios que importan energía e insumos,3e-04,0.9934,0,0,0
+126,MDA,Moldavia,Industrializados que importan materias primas,3e-04,0.9937,0,0,0
+127,LBN,Líbano,Industrializados que importan materias primas,3e-04,0.994,0,0,0
+128,BIH,Bosnia y Herzegovina,Exportadores primarios que importan energía e insumos,3e-04,0.9943,0,0,0
+129,MLT,Malta,Exportadores primarios que importan energía e insumos,3e-04,0.9946,0,0,0
+130,CYP,Chipre,Exportadores primarios que importan energía e insumos,3e-04,0.9948,0,0,0
+131,YEM,Yemen,Exportadores primarios que importan energía e insumos,2e-04,0.9951,0,0,0
+132,ETH,Etiopía,Exportadores primarios que importan energía e insumos,2e-04,0.9953,0,0,0
+133,TJK,Tayikistán,Exportadores primarios que importan energía e insumos,2e-04,0.9955,0,0,0
+134,MKD,Macedonia del Norte,Exportadores primarios que importan energía e insumos,2e-04,0.9957,0,0,0
+135,LBR,Liberia,Exportadores primarios que importan energía e insumos,2e-04,0.9959,0,0,0
+136,AFG,Afganistán,Exportadores primarios que importan energía e insumos,2e-04,0.9961,0,0,0
+137,ALB,Albania,Exportadores primarios que importan energía e insumos,2e-04,0.9963,0,0,0
+138,BEN,Benín,,2e-04,0.9965,0,0,0
+139,LKA,Sri Lanka,Exportadores primarios que importan energía e insumos,2e-04,0.9967,0,0,0
+140,GRL,Groenlandia,,2e-04,0.9969,0,0,0
+141,BHS,Bahamas,Exportadores primarios que importan energía e insumos,2e-04,0.9971,0,0,0
+142,JAM,Jamaica,Exportadores primarios que importan energía e insumos,2e-04,0.9973,1,0,0
+143,NCL,Nueva Caledonia,Exportadores primarios que importan energía e insumos,2e-04,0.9974,0,0,0
+144,BGD,Bangladés,Exportadores primarios que importan energía e insumos,2e-04,0.9976,0,0,0
+145,SLV,El Salvador,Exportadores primarios que importan energía e insumos,1e-04,0.9977,0,0,0
+146,RWA,Ruanda,Exportadores primarios que importan energía e insumos,1e-04,0.9979,0,0,0
+147,MUS,Mauricio,Industrializados que importan materias primas,1e-04,0.998,0,0,0
+148,SWZ,Esuatini,Exportadores primarios que importan energía e insumos,1e-04,0.9981,0,0,0
+149,SLE,Sierra Leona,Exportadores primarios que importan energía e insumos,1e-04,0.9982,0,0,0
+150,ERI,Eritrea,,1e-04,0.9983,0,0,0
+151,MNE,Montenegro,Exportadores primarios que importan energía e insumos,1e-04,0.9984,0,0,0
+152,SYR,Siria,Exportadores primarios que importan energía e insumos,1e-04,0.9985,0,0,0
+153,NPL,Nepal,Exportadores primarios que importan energía e insumos,1e-04,0.9986,0,0,0
+154,CUB,Cuba,,1e-04,0.9987,0,0,0
+155,MDG,Madagascar,Exportadores primarios que importan energía e insumos,1e-04,0.9988,0,0,0
+156,BWA,Botsuana,Exportadores primarios que importan energía e insumos,1e-04,0.9989,0,0,0
+157,MAC,Macao,Exportadores primarios que importan energía e insumos,1e-04,0.9989,0,0,0
+158,MWI,Malaui,Exportadores primarios que importan energía e insumos,1e-04,0.999,0,0,0
+159,SSD,Sudán del Sur,,1e-04,0.9991,0,0,0
+160,FLK,Islas Malvinas,,1e-04,0.9991,0,0,0
+161,PSE,Palestina,,1e-04,0.9992,0,0,0
+162,SYC,Seychelles,Exportadores primarios que importan energía e insumos,1e-04,0.9992,0,0,0
+163,SOM,Somalia,,0,0.9993,0,0,0
+164,DJI,Yibuti,Exportadores primarios que importan energía e insumos,0,0.9993,0,0,0
+165,FJI,Fiyi,Exportadores primarios que importan energía e insumos,0,0.9994,1,0,0
+166,BTN,Bután,Exportadores primarios que importan energía e insumos,0,0.9994,0,0,0
+167,MDV,Maldivas,Exportadores primarios que importan energía e insumos,0,0.9994,0,0,0
+168,MHL,Islas Marshall,,0,0.9995,0,0,0
+169,BLZ,Belice,Exportadores primarios que importan energía e insumos,0,0.9995,0,0,0
+170,GMB,Gambia,Exportadores primarios que importan energía e insumos,0,0.9996,0,0,0
+171,FSM,Micronesia,Exportadores primarios que importan energía e insumos,0,0.9996,0,0,0
+172,GIB,Gibraltar,,0,0.9996,0,0,0
+173,TLS,Timor-Leste,Exportadores de energía y minerales,0,0.9996,0,0,0
+174,GNB,Guinea-Bisáu,Exportadores primarios que importan energía e insumos,0,0.9997,0,0,0
+175,CUW,Curazao,,0,0.9997,0,0,0
+176,NRU,Nauru,,0,0.9997,0,0,0
+177,VUT,Vanuatu,Exportadores primarios que importan energía e insumos,0,0.9997,0,0,0
+178,BLM,San Bartolomé,,0,0.9998,0,0,0
+179,BDI,Burundi,,0,0.9998,0,0,0
+180,SLB,Islas Salomón,Exportadores primarios que importan energía e insumos,0,0.9998,0,0,0
+181,PRK,Corea del Norte,,0,0.9998,0,0,0
+182,CYM,Islas Caimán,,0,0.9998,1,1,1
+183,KIR,Kiribati,Exportadores primarios que importan energía e insumos,0,0.9999,0,0,0
+184,CAF,República Centroafricana,,0,0.9999,0,0,0
+185,BES,Caribe neerlandés,,0,0.9999,0,0,0
+186,BRB,Barbados,Exportadores primarios que importan energía e insumos,0,0.9999,0,0,0
+187,HTI,Haití,Exportadores primarios que importan energía e insumos,0,0.9999,0,0,0
+188,ABW,Aruba,,0,0.9999,0,0,0
+189,CPV,Cabo Verde,Exportadores primarios que importan energía e insumos,0,0.9999,0,0,0
+190,ATG,Antigua y Barbuda,Exportadores primarios que importan energía e insumos,0,0.9999,0,0,0
+191,TUV,Tuvalu,,0,0.9999,0,0,0
+192,BMU,Bermudas,,0,0.9999,0,0,0
+193,VGB,Islas Vírgenes Británicas,,0,1,0,0,0
+194,PYF,Polinesia Francesa,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+195,WSM,Samoa,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+196,SHN,Santa Elena,,0,1,0,0,0
+197,VCT,San Vicente y las Granadinas,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+198,LSO,Lesoto,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+199,STP,Santo Tomé y Príncipe,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+200,GRD,Granada,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+201,AND,Andorra,,0,1,0,0,0
+202,TCA,Islas Turcas y Caicos,,0,1,0,0,0
+203,TON,Tonga,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+204,GUM,Guam,,0,1,0,0,0
+205,DMA,Dominica,,0,1,0,0,0
+206,SXM,Sint Maarten,,0,1,0,0,0
+207,SMR,San Marino,,0,1,0,0,0
+208,ATF,Territorios Australes Franceses,,0,1,0,0,0
+209,LCA,Santa Lucía,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+210,ASM,Samoa Americana,,0,1,0,0,0
+211,COK,Islas Cook,,0,1,0,0,0
+212,SPM,San Pedro y Miquelón,,0,1,0,0,0
+213,CXR,Isla de Navidad,,0,1,0,0,0
+214,COM,Comoras,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+215,MSR,Montserrat,,0,1,0,0,0
+216,MNP,Islas Marianas del Norte,,0,1,0,0,0
+217,PLW,Palaos,,0,1,0,0,0
+218,TKL,Tokelau,,0,1,0,0,0
+219,KNA,San Cristóbal y Nieves,Exportadores primarios que importan energía e insumos,0,1,0,0,0
+220,NFK,Isla Norfolk,,0,1,0,0,0
+221,PCN,Islas Pitcairn,,0,1,0,0,0
+222,NIU,Niue,,0,1,0,0,0
+223,CCK,Islas Cocos,,0,1,0,0,0
+224,AIA,Anguila,,0,1,0,0,0
+225,IOT,Territorio Británico del Océano Índico,,0,1,0,0,0
+226,WLF,Wallis y Futuna,,0,1,0,0,0
